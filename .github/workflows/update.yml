@@ -1,0 +1,37 @@
+name: 회사 현황 자료 갱신
+
+on:
+  schedule:
+    - cron: "17 * * * *"   # 매시간 17분 (UTC 기준, 한국 시간도 매시간)
+  workflow_dispatch: {}    # Actions 탭에서 수동 실행 가능
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-status
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install requests
+      - name: 블록체인 조회해서 data/status.json 만들기
+        env:
+          ETHERSCAN_KEY: ${{ secrets.ETHERSCAN_KEY }}
+        run: python tools/build_status.py
+      - name: 바뀐 자료 올리기
+        run: |
+          git config user.name "status-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/status.json
+          git diff --cached --quiet && exit 0
+          git commit -m "자료 갱신 $(TZ=Asia/Seoul date '+%m-%d %H:%M')"
+          git pull --rebase --autostash
+          git push
