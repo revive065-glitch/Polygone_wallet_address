@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>기록 위키</title>
+<style>
+:root{--bg:#fff;--pg:#f5f6f8;--ink:#14171f;--ink2:#3d4352;--ink3:#767d8e;
+--line:#e3e6ec;--line2:#c9cfda;--bl:#1a5fd0;--bl2:#e8f0fd;--rd:#c0392b;--rd2:#fdecea;
+--gn:#1a7f4f;--gn2:#e7f5ee;--am:#a4700a;--am2:#fdf4e0}
+*{box-sizing:border-box}
+body{margin:0;background:var(--pg);color:var(--ink);font-size:15px;line-height:1.7;
+ font-family:"Inter",system-ui,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+ -webkit-text-size-adjust:100%}
+.wrap{max-width:760px;margin:0 auto;background:var(--bg);min-height:100vh;
+ padding:calc(16px + env(safe-area-inset-top)) 15px calc(60px + env(safe-area-inset-bottom));
+ padding-left:max(15px,env(safe-area-inset-left));padding-right:max(15px,env(safe-area-inset-right))}
+.hd{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;
+ padding-bottom:12px;border-bottom:2px solid var(--line)}
+h1{font-size:19px;margin:0;font-weight:800;letter-spacing:-.4px}
+h1 span{font-size:11.5px;font-weight:600;color:var(--ink3);margin-left:7px}
+h2{font-size:15px;margin:24px 0 9px;font-weight:800;padding-bottom:7px;border-bottom:2px solid var(--line)}
+.who{font-size:12px;color:var(--ink3)}
+button{font:inherit;font-size:13px;font-weight:700;padding:8px 14px;border-radius:9px;
+ border:1px solid var(--line2);background:#fff;color:var(--ink);cursor:pointer}
+button.p{background:var(--bl);border-color:var(--bl);color:#fff}
+button.d{background:var(--rd);border-color:var(--rd);color:#fff}
+button.s{padding:5px 10px;font-size:12px;font-weight:600}
+button:disabled{opacity:.5;cursor:default}
+button:active:not(:disabled){transform:translateY(1px)}
+input,select,textarea{font:inherit;font-size:14px;width:100%;padding:9px 11px;border-radius:9px;
+ border:1px solid var(--line2);background:#fff;color:var(--ink)}
+textarea{min-height:160px;line-height:1.7;resize:vertical}
+label{display:block;font-size:12px;font-weight:700;color:var(--ink2);margin:11px 0 4px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.row>*{flex:1 1 auto}
+.row>button{flex:0 0 auto}
+.tabs{display:flex;gap:6px;margin:14px 0;flex-wrap:wrap}
+.tabs button{border-radius:999px}
+.tabs button.on{background:var(--ink);border-color:var(--ink);color:#fff}
+.card{border:1px solid var(--line);border-radius:12px;padding:13px 14px;margin:9px 0;background:#fff}
+.card.cl{cursor:pointer}.card.cl:hover{border-color:var(--line2);background:#fcfdff}
+.yr{font-size:13px;font-weight:800;color:var(--ink3);margin:22px 0 6px;letter-spacing:.04em}
+.ttl{font-size:15px;font-weight:800;letter-spacing:-.2px;line-height:1.4}
+.meta{font-size:11.5px;color:var(--ink3);margin-top:3px;font-variant-numeric:tabular-nums}
+.tag{display:inline-block;font-size:10.5px;font-weight:800;padding:2px 7px;border-radius:999px;
+ background:var(--pg);color:var(--ink2);border:1px solid var(--line);margin-right:5px}
+.tag.운영정책{background:var(--bl2);color:#123f8c;border-color:#c4dafa}
+.tag.정산{background:var(--gn2);color:#155e3c;border-color:#bfe3d0}
+.tag.토큰{background:#f2ecfb;color:#5b3a9e;border-color:#ddcef5}
+.tag.거래소{background:var(--am2);color:#6b4a06;border-color:#f0dcae}
+.tag.앱{background:#e8f6fb;color:#0f5c73;border-color:#bfe2ee}
+.tag.법적{background:var(--rd2);color:#8e2b1f;border-color:#f5c9c3}
+.cf{font-size:10.5px;font-weight:800;padding:2px 7px;border-radius:999px;border:1px solid}
+.cf.verified{background:var(--gn2);color:#155e3c;border-color:#bfe3d0}
+.cf.partial{background:var(--am2);color:#6b4a06;border-color:#f0dcae}
+.cf.unverified{background:var(--pg);color:var(--ink3);border-color:var(--line2)}
+.body{white-space:pre-wrap;font-size:14.5px;line-height:1.8;margin:10px 0}
+.thumbs{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:8px;margin:10px 0}
+.th{border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--pg)}
+.th img{width:100%;height:110px;object-fit:cover;display:block;cursor:zoom-in}
+.th .cap{font-size:11px;color:var(--ink3);padding:6px 8px;line-height:1.5}
+.rev{display:flex;gap:10px;align-items:flex-start;padding:9px 0;border-bottom:1px solid var(--line)}
+.rev .no{font-size:11px;font-weight:800;color:var(--ink3);min-width:42px;font-variant-numeric:tabular-nums}
+.rev .m{flex:1;font-size:12.5px;line-height:1.6}
+.op{display:inline-block;font-size:10px;font-weight:800;padding:1px 6px;border-radius:4px;margin-right:5px}
+.op.create{background:var(--gn2);color:#155e3c}.op.edit{background:var(--bl2);color:#123f8c}
+.op.delete{background:var(--rd2);color:#8e2b1f}.op.restore{background:var(--am2);color:#6b4a06}
+.op.rollback{background:#f2ecfb;color:#5b3a9e}
+.diff{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12px;line-height:1.65;
+ border:1px solid var(--line);border-radius:10px;overflow:hidden;margin:9px 0}
+.diff div{padding:2px 9px;white-space:pre-wrap;word-break:break-all}
+.diff .a{background:#e7f5ee;color:#155e3c}.diff .r{background:#fdecea;color:#8e2b1f}
+.diff .s{color:var(--ink3)}
+.note{font-size:12px;color:var(--ink3);line-height:1.7}
+.box{border-radius:12px;padding:13px 14px;margin:12px 0;font-size:13.5px;line-height:1.7;border:1px solid}
+.box.w{background:var(--am2);border-color:#f0dcae;color:#6b4a06}
+.box.r{background:var(--rd2);border-color:#f5c9c3;color:#8e2b1f}
+.box.b{background:var(--bl2);border-color:#c4dafa;color:#123f8c}
+.box.g{background:var(--gn2);border-color:#bfe3d0;color:#155e3c}
+.mask{position:fixed;inset:0;background:rgba(10,12,18,.55);display:none;z-index:50;
+ overflow-y:auto;padding:20px 12px}
+.mask.on{display:block}
+.modal{max-width:660px;margin:0 auto;background:#fff;border-radius:14px;padding:18px 17px;
+ box-shadow:0 20px 60px rgba(0,0,0,.28)}
+.modal h3{margin:0 0 4px;font-size:16px;font-weight:800}
+.lightbox{position:fixed;inset:0;background:rgba(10,12,18,.9);display:none;z-index:60;
+ align-items:center;justify-content:center;padding:18px;cursor:zoom-out}
+.lightbox.on{display:flex}
+.lightbox img{max-width:100%;max-height:100%;border-radius:8px}
+table{width:100%;border-collapse:collapse;font-size:13px;margin:10px 0;display:block;overflow-x:auto}
+th,td{padding:8px 9px;border-bottom:1px solid var(--line);text-align:left;white-space:nowrap}
+thead th{background:var(--pg);font-size:11.5px;color:var(--ink2);border-bottom:2px solid var(--line2)}
+.sp{height:1px;background:var(--line);margin:18px 0}
+.empty{text-align:center;color:var(--ink3);font-size:13.5px;padding:34px 10px}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:24px;z-index:70;
+ background:var(--ink);color:#fff;font-size:13px;font-weight:700;padding:10px 18px;
+ border-radius:999px;opacity:0;transition:opacity .2s;pointer-events:none}
+.toast.on{opacity:1}
+@media(max-width:430px){.modal{padding:15px 13px}}
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <div class="hd">
+    <h1 id="brand">기록 위키<span id="sub">불러오는 중…</span></h1>
+    <div class="row" style="flex:0 0 auto">
+      <span class="who" id="who"></span>
+      <button class="s" id="out" style="display:none">로그아웃</button>
+    </div>
+  </div>
+
+  <!-- 설정 안내 -->
+  <div id="vSetup" style="display:none">
+    <div class="box r"><b>설정이 아직 안 됐습니다.</b><br>
+      이 파일 맨 아래 <code>SUPABASE_URL</code> 과 <code>SUPABASE_ANON_KEY</code> 두 줄을
+      본인 Supabase 프로젝트 값으로 바꿔주세요. 함께 드린 <b>설치안내.md</b> 에 순서가 있습니다.</div>
+  </div>
+
+  <!-- 로그인 -->
+  <div id="vLogin" style="display:none">
+    <div class="box b">카페 회원만 쓸 수 있습니다. 이메일을 넣으면 <b>로그인 링크</b>가 갑니다.
+      비밀번호는 없습니다.</div>
+    <label>이메일</label>
+    <input id="email" type="email" placeholder="you@example.com" autocomplete="email">
+    <label>카페 닉네임 <span class="note">(처음 가입할 때만 · 승인 대조용)</span></label>
+    <input id="nick" type="text" placeholder="카페에서 쓰는 닉네임">
+    <div class="row" style="margin-top:13px"><button class="p" id="send">로그인 링크 받기</button></div>
+    <p class="note" id="loginMsg" style="margin-top:10px"></p>
+  </div>
+
+  <!-- 승인 대기 -->
+  <div id="vPending" style="display:none">
+    <div class="box w"><b>승인 대기 중입니다.</b><br>
+      관리자가 카페 회원인지 확인한 뒤 열어드립니다. 확인되면 이 페이지를 새로고침하세요.</div>
+    <p class="note">가입 이메일 <b id="pEmail"></b></p>
+  </div>
+
+  <!-- 본문 -->
+  <div id="vApp" style="display:none">
+    <div class="tabs">
+      <button class="on" data-t="tl">타임라인</button>
+      <button data-t="rc">최근 변경</button>
+      <button data-t="ad" id="tabAd" style="display:none">회원 관리</button>
+    </div>
+
+    <!-- 타임라인 -->
+    <div id="pTl">
+      <div class="row">
+        <input id="q" type="search" placeholder="제목·내용 검색" style="flex:2 1 180px">
+        <select id="cat" style="flex:1 1 110px">
+          <option value="">전체 분류</option>
+          <option>운영정책</option><option>정산</option><option>토큰</option>
+          <option>거래소</option><option>앱</option><option>법적</option><option>기타</option>
+        </select>
+        <button class="p" id="new">＋ 항목</button>
+      </div>
+      <div class="row" style="margin-top:8px">
+        <label style="margin:0;font-weight:600;color:var(--ink3)">
+          <input type="checkbox" id="showDel" style="width:auto;margin-right:5px">삭제된 항목도 보기</label>
+      </div>
+      <div id="list"></div>
+    </div>
+
+    <!-- 최근 변경 -->
+    <div id="pRc" style="display:none">
+      <p class="note">누가 언제 무엇을 바꿨는지 전부 남습니다. 이 기록은 관리자도 지울 수 없습니다.</p>
+      <div id="rc"></div>
+    </div>
+
+    <!-- 회원 관리 -->
+    <div id="pAd" style="display:none">
+      <p class="note">카페 닉네임을 대조한 뒤 <b>승인</b>을 누르세요. 승인 전에는 아무것도 못 봅니다.</p>
+      <table id="mem"></table>
+    </div>
+  </div>
+</div>
+
+<!-- 항목 상세 / 편집 -->
+<div class="mask" id="mask"><div class="modal" id="modal"></div></div>
+<div class="lightbox" id="lb"><img id="lbImg" alt=""></div>
+<div class="toast" id="toast"></div>
+
+<script type="module">
+// ============================================================
+//  ↓↓↓  여기 두 줄만 본인 Supabase 값으로 바꾸세요  ↓↓↓
+const SUPABASE_URL      = 'PASTE_YOUR_PROJECT_URL';
+const SUPABASE_ANON_KEY = 'PASTE_YOUR_ANON_KEY';
+const SITE_TITLE        = '슈퍼세이브 기록 위키';
+// ============================================================
+
+import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
+
+const $ = id => document.getElementById(id);
+const esc = s => String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const CATS=['운영정책','정산','토큰','거래소','앱','법적','기타'];
+const CF={verified:'교차확인',partial:'일부확인',unverified:'미확인'};
+const OPN={create:'작성',edit:'수정',delete:'삭제',restore:'복구',rollback:'되돌림'};
+let sb=null, me=null, prof=null, rows=[], urlCache=new Map();
+
+function toast(m){ const t=$('toast'); t.textContent=m; t.classList.add('on');
+  clearTimeout(t._t); t._t=setTimeout(()=>t.classList.remove('on'),2200); }
+function show(v){ ['vSetup','vLogin','vPending','vApp'].forEach(x=>$(x).style.display=x===v?'':'none'); }
+function fmtD(e){
+  if(e.occurred_on){ const [y,m,d]=e.occurred_on.split('-'); return `${y}.${m}.${d}`; }
+  return e.occurred_text || '날짜 미상';
+}
+function yearOf(e){
+  if(e.occurred_on) return e.occurred_on.slice(0,4)+'년';
+  const m=(e.occurred_text||'').match(/(20\d\d)/); return m?m[1]+'년':'시점 미상';
+}
+function ago(ts){
+  const s=(Date.now()-new Date(ts))/1000;
+  if(s<60) return '방금'; if(s<3600) return Math.floor(s/60)+'분 전';
+  if(s<86400) return Math.floor(s/3600)+'시간 전';
+  if(s<2592000) return Math.floor(s/86400)+'일 전';
+  return new Date(ts).toLocaleDateString('ko-KR');
+}
+
+/* ---------- 줄 단위 diff ---------- */
+function diff(a,b){
+  const A=(a||'').split('\n'), B=(b||'').split('\n');
+  const n=A.length, m=B.length;
+  const L=Array.from({length:n+1},()=>new Uint32Array(m+1));
+  for(let i=n-1;i>=0;i--) for(let j=m-1;j>=0;j--)
+    L[i][j]= A[i]===B[j] ? L[i+1][j+1]+1 : Math.max(L[i+1][j],L[i][j+1]);
+  const out=[]; let i=0,j=0;
+  while(i<n&&j<m){
+    if(A[i]===B[j]){ out.push(['s',A[i]]); i++; j++; }
+    else if(L[i+1][j]>=L[i][j+1]) out.push(['r',A[i++]]);
+    else out.push(['a',B[j++]]);
+  }
+  while(i<n) out.push(['r',A[i++]]);
+  while(j<m) out.push(['a',B[j++]]);
+  /* 변경 없는 구간은 접어서 보여줍니다 */
+  const keep=out.map((x,k)=>x[0]!=='s'||out.slice(Math.max(0,k-2),k+3).some(y=>y[0]!=='s'));
+  let html='',skipped=0;
+  out.forEach((x,k)=>{
+    if(keep[k]){ if(skipped){ html+=`<div class="s">⋯ ${skipped}줄 생략</div>`; skipped=0; }
+      html+=`<div class="${x[0]}">${x[0]==='a'?'+ ':x[0]==='r'?'− ':'  '}${esc(x[1])}</div>`; }
+    else skipped++;
+  });
+  if(skipped) html+=`<div class="s">⋯ ${skipped}줄 생략</div>`;
+  return html||'<div class="s">본문 변경 없음</div>';
+}
+
+/* ---------- 부팅 ---------- */
+if(SUPABASE_URL.startsWith('PASTE')){ show('vSetup'); $('sub').textContent='설정 필요'; }
+else { sb=createClient(SUPABASE_URL,SUPABASE_ANON_KEY); boot(); }
+
+async function boot(){
+  document.title=SITE_TITLE; $('brand').firstChild.textContent=SITE_TITLE;
+  const { data:{ session } } = await sb.auth.getSession();
+  sb.auth.onAuthStateChange((_e,s)=>{ if(!!s!==!!me) location.reload(); });
+  if(!session){ show('vLogin'); $('sub').textContent='로그인'; return; }
+  me=session.user;
+  const { data } = await sb.from('profiles').select('*').eq('id',me.id).maybeSingle();
+  prof=data;
+  $('out').style.display='';
+  if(!prof || prof.role==='pending'){
+    $('pEmail').textContent=me.email; $('sub').textContent='승인 대기';
+    const nick=localStorage.getItem('wiki_nick');
+    if(nick && prof && !prof.cafe_nick) await sb.from('profiles').update({cafe_nick:nick}).eq('id',me.id);
+    show('vPending'); return;
+  }
+  $('who').textContent=(prof.display_name||prof.cafe_nick||me.email)+(prof.role==='admin'?' · 관리자':'');
+  $('sub').textContent='카페 회원 전용';
+  if(prof.role==='admin') $('tabAd').style.display='';
+  show('vApp'); await loadEntries();
+}
+
+$('send').onclick=async()=>{
+  const email=$('email').value.trim(), nick=$('nick').value.trim();
+  if(!email){ $('loginMsg').textContent='이메일을 넣어주세요.'; return; }
+  if(nick) localStorage.setItem('wiki_nick',nick);
+  $('send').disabled=true; $('loginMsg').textContent='보내는 중…';
+  const { error } = await sb.auth.signInWithOtp({ email,
+    options:{ emailRedirectTo: location.href.split('#')[0], data:{ display_name: nick } } });
+  $('send').disabled=false;
+  $('loginMsg').textContent = error ? ('오류: '+error.message)
+    : '메일함을 확인하세요. 링크를 누르면 바로 들어옵니다. (스팸함도 한 번 보세요)';
+};
+$('out').onclick=async()=>{ await sb.auth.signOut(); location.reload(); };
+
+document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{
+  document.querySelectorAll('.tabs button').forEach(x=>x.classList.remove('on'));
+  b.classList.add('on');
+  const t=b.dataset.t;
+  $('pTl').style.display=t==='tl'?'':'none';
+  $('pRc').style.display=t==='rc'?'':'none';
+  $('pAd').style.display=t==='ad'?'':'none';
+  if(t==='rc') loadRecent();
+  if(t==='ad') loadMembers();
+});
+
+/* ---------- 타임라인 ---------- */
+async function loadEntries(){
+  const { data, error } = await sb.from('entries').select('*').order('sort_key');
+  if(error){ $('list').innerHTML=`<div class="box r">${esc(error.message)}</div>`; return; }
+  rows=data||[]; renderList();
+}
+$('q').oninput=renderList; $('cat').onchange=renderList; $('showDel').onchange=renderList;
+
+function renderList(){
+  const q=$('q').value.trim().toLowerCase(), c=$('cat').value, sd=$('showDel').checked;
+  const f=rows.filter(e=>(sd||e.status==='published')
+    && (!c||e.category===c)
+    && (!q||(e.title+' '+e.body+' '+e.occurred_text).toLowerCase().includes(q)));
+  if(!f.length){ $('list').innerHTML=`<div class="empty">${rows.length?'조건에 맞는 항목이 없습니다.':'아직 항목이 없습니다. ＋ 항목 으로 첫 기록을 남겨보세요.'}</div>`; return; }
+  let h='', yr='';
+  f.forEach(e=>{
+    const y=yearOf(e); if(y!==yr){ h+=`<div class="yr">${esc(y)}</div>`; yr=y; }
+    h+=`<div class="card cl" data-id="${e.id}"${e.status==='deleted'?' style="opacity:.5"':''}>
+      <div class="ttl">${e.status==='deleted'?'<s>':''}${esc(e.title)}${e.status==='deleted'?'</s>':''}</div>
+      <div class="meta"><span class="tag ${esc(e.category)}">${esc(e.category)}</span>
+        <span class="cf ${e.confidence}">${CF[e.confidence]||'미확인'}</span>
+        &nbsp;${esc(fmtD(e))} · rev ${e.rev_no}</div>
+      ${e.body?`<div class="note" style="margin-top:6px">${esc(e.body.slice(0,110))}${e.body.length>110?'…':''}</div>`:''}
+    </div>`;
+  });
+  $('list').innerHTML=h;
+  $('list').querySelectorAll('.card').forEach(c=>c.onclick=()=>openEntry(c.dataset.id));
+}
+
+/* ---------- 상세 ---------- */
+async function signed(path){
+  if(urlCache.has(path)) return urlCache.get(path);
+  const { data } = await sb.storage.from('evidence').createSignedUrl(path,3600);
+  const u=data?.signedUrl||''; urlCache.set(path,u); return u;
+}
+async function openEntry(id){
+  const e=rows.find(x=>x.id===id); if(!e) return;
+  const [{data:atts},{data:revs}]=await Promise.all([
+    sb.from('attachments').select('*').eq('entry_id',id).order('created_at'),
+    sb.from('entry_revisions').select('*').eq('entry_id',id).order('rev_no',{ascending:false})
+  ]);
+  const pub=(atts||[]).filter(a=>a.status==='published');
+  const urls=await Promise.all(pub.map(a=>signed(a.path)));
+  $('modal').innerHTML=`
+    <div class="row" style="align-items:flex-start">
+      <h3 style="flex:1">${esc(e.title)}</h3>
+      <button class="s" id="mX">닫기</button>
+    </div>
+    <div class="meta"><span class="tag ${esc(e.category)}">${esc(e.category)}</span>
+      <span class="cf ${e.confidence}">${CF[e.confidence]}</span>
+      &nbsp;${esc(fmtD(e))} · rev ${e.rev_no} · ${ago(e.updated_at)} 수정</div>
+    ${e.status==='deleted'?'<div class="box r">삭제 표시된 항목입니다. 기록은 그대로 남아 있습니다.</div>':''}
+    <div class="body">${esc(e.body)||'<span class="note">내용이 비어 있습니다.</span>'}</div>
+
+    <h2 style="font-size:13px">증빙 자료 <span class="note">${pub.length}건</span></h2>
+    ${pub.length?`<div class="thumbs">${pub.map((a,i)=>`
+      <div class="th"><img src="${urls[i]}" alt="" data-u="${urls[i]}">
+      <div class="cap">${esc(a.caption||'설명 없음')}${a.source_note?'<br>출처: '+esc(a.source_note):''}</div></div>`).join('')}</div>`
+      :'<p class="note">아직 첨부된 자료가 없습니다.</p>'}
+    <div class="row"><input type="file" id="fUp" accept="image/*,application/pdf" style="flex:2 1 150px">
+      <input type="text" id="fCap" placeholder="설명 (예: 2025-03 앱 공지 화면)" style="flex:2 1 150px">
+      <input type="text" id="fSrc" placeholder="출처 (앱/카톡/카페)" style="flex:1 1 110px">
+      <button class="p" id="bUp">첨부</button></div>
+
+    <div class="sp"></div>
+    <h2 style="font-size:13px">수정 이력 <span class="note">${(revs||[]).length}판 · 지울 수 없음</span></h2>
+    <div id="revs">${(revs||[]).map(r=>`
+      <div class="rev"><div class="no">rev ${r.rev_no}</div>
+        <div class="m"><span class="op ${r.op}">${OPN[r.op]||r.op}</span>${esc(r.title||'')}
+          ${r.edit_summary?`<br><span class="note">“${esc(r.edit_summary)}”</span>`:''}
+          <br><span class="note">${ago(r.created_at)}</span></div>
+        <div style="flex:0 0 auto"><button class="s" data-df="${r.rev_no}">변경</button>
+          ${r.rev_no!==e.rev_no?`<button class="s" data-rb="${r.rev_no}">되돌리기</button>`:''}</div>
+      </div>`).join('')}</div>
+    <div id="dfBox"></div>
+
+    <div class="sp"></div>
+    <div class="row">
+      <button class="p" id="bEdit">내용 고치기</button>
+      ${e.status==='published'
+        ?'<button class="d" id="bDel">삭제 표시</button>'
+        :'<button id="bRes">되살리기</button>'}
+    </div>`;
+  $('mask').classList.add('on');
+  $('mX').onclick=close;
+  $('modal').querySelectorAll('.th img').forEach(im=>im.onclick=()=>{
+    $('lbImg').src=im.dataset.u; $('lb').classList.add('on'); });
+  $('bEdit').onclick=()=>editEntry(e);
+  if($('bDel')) $('bDel').onclick=()=>setStatus(e,'deleted');
+  if($('bRes')) $('bRes').onclick=()=>setStatus(e,'published');
+  $('bUp').onclick=()=>upload(e);
+  $('modal').querySelectorAll('[data-df]').forEach(b=>b.onclick=()=>{
+    const n=+b.dataset.df;
+    const cur=(revs||[]).find(r=>r.rev_no===n);
+    const prv=(revs||[]).find(r=>r.rev_no===n-1);
+    $('dfBox').innerHTML=`<div class="note" style="margin-top:8px"><b>rev ${n-1||'—'} → rev ${n}</b>
+      ${prv&&prv.title!==cur.title?`<br>제목: ${esc(prv.title)} → <b>${esc(cur.title)}</b>`:''}</div>
+      <div class="diff">${diff(prv?prv.body:'',cur.body)}</div>`;
+    $('dfBox').scrollIntoView({behavior:'smooth',block:'nearest'});
+  });
+  $('modal').querySelectorAll('[data-rb]').forEach(b=>b.onclick=async()=>{
+    const n=+b.dataset.rb;
+    const why=prompt(`rev ${n} 내용으로 되돌립니다.\n이유를 적어주세요 (이력에 남습니다)`,'');
+    if(why===null) return;
+    const { error }=await sb.rpc('rollback_entry',{p_entry:e.id,p_rev:n,p_summary:why});
+    if(error) return toast('오류: '+error.message);
+    toast('되돌렸습니다'); await loadEntries(); openEntry(e.id);
+  });
+}
+function close(){ $('mask').classList.remove('on'); }
+$('mask').onclick=ev=>{ if(ev.target===$('mask')) close(); };
+$('lb').onclick=()=>$('lb').classList.remove('on');
+
+/* ---------- 편집 ---------- */
+$('new').onclick=()=>editEntry(null);
+function editEntry(e){
+  const isNew=!e;
+  $('modal').innerHTML=`
+    <div class="row" style="align-items:flex-start">
+      <h3 style="flex:1">${isNew?'새 항목':'내용 고치기'}</h3>
+      <button class="s" id="mX">닫기</button></div>
+    ${isNew?'<p class="note">아는 만큼만 적어도 됩니다. 나중에 다른 회원이 이어서 채웁니다.</p>':''}
+    <label>제목</label>
+    <input id="eT" value="${esc(e?.title||'')}" placeholder="예: KWT 도입 및 정산 전환">
+    <div class="row">
+      <div style="flex:1 1 150px"><label>날짜 (아는 경우)</label>
+        <input id="eD" type="date" value="${e?.occurred_on||''}"></div>
+      <div style="flex:1 1 150px"><label>또는 대략 시점</label>
+        <input id="eX" value="${esc(e?.occurred_text||'')}" placeholder="2024년 말경"></div>
+    </div>
+    <div class="row">
+      <div style="flex:1 1 130px"><label>분류</label><select id="eC">
+        ${CATS.map(c=>`<option${e?.category===c?' selected':''}>${c}</option>`).join('')}</select></div>
+      <div style="flex:1 1 130px"><label>확인 정도</label><select id="eF">
+        ${Object.entries(CF).map(([k,v])=>`<option value="${k}"${e?.confidence===k?' selected':''}>${v}</option>`).join('')}
+      </select></div>
+    </div>
+    <label>내용</label>
+    <textarea id="eB" placeholder="무슨 일이 있었는지, 회사 안내가 어떻게 바뀌었는지 시간 순으로.&#10;직접 겪은 것과 들은 것을 구분해서 적어주세요.">${esc(e?.body||'')}</textarea>
+    <label>이번 수정 요약 <span class="note">(무엇을 왜 고쳤는지 · 이력에 남습니다)</span></label>
+    <input id="eS" placeholder="${isNew?'최초 작성':'예: 날짜 정정, 공지 캡처와 대조'}">
+    <div class="row" style="margin-top:14px">
+      <button class="p" id="bSave">저장</button><button id="bCan">취소</button></div>`;
+  $('mask').classList.add('on');
+  $('mX').onclick=close; $('bCan').onclick=()=>e?openEntry(e.id):close();
+  $('bSave').onclick=async()=>{
+    const t=$('eT').value.trim(); if(!t) return toast('제목을 넣어주세요');
+    $('bSave').disabled=true;
+    const slug=e?.slug || (Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,6));
+    const { error }=await sb.rpc('save_entry',{
+      p_id:e?.id||null, p_slug:slug,
+      p_occurred_on:$('eD').value||null, p_occurred_text:$('eX').value.trim(),
+      p_category:$('eC').value, p_title:t, p_body:$('eB').value,
+      p_confidence:$('eF').value, p_status:e?.status||'published',
+      p_summary:$('eS').value.trim()|| (e?'내용 수정':'최초 작성'), p_op:'edit' });
+    $('bSave').disabled=false;
+    if(error) return toast('오류: '+error.message);
+    toast('저장했습니다'); await loadEntries();
+    const again=rows.find(x=>x.slug===slug); if(again) openEntry(again.id); else close();
+  };
+}
+async function setStatus(e,st){
+  const why=prompt(st==='deleted'
+    ? '삭제 표시합니다. 기록과 이력은 남고 목록에서만 가려집니다.\n이유를 적어주세요'
+    : '되살립니다. 이유를 적어주세요','');
+  if(why===null) return;
+  const { error }=await sb.rpc('save_entry',{
+    p_id:e.id,p_slug:e.slug,p_occurred_on:e.occurred_on,p_occurred_text:e.occurred_text,
+    p_category:e.category,p_title:e.title,p_body:e.body,p_confidence:e.confidence,
+    p_status:st,p_summary:why,p_op:'edit'});
+  if(error) return toast('오류: '+error.message);
+  toast(st==='deleted'?'삭제 표시했습니다':'되살렸습니다');
+  await loadEntries(); openEntry(e.id);
+}
+
+/* ---------- 첨부 ---------- */
+async function upload(e){
+  const f=$('fUp').files[0]; if(!f) return toast('파일을 고르세요');
+  if(f.size>20*1024*1024) return toast('20MB 까지만 됩니다');
+  $('bUp').disabled=true;
+  const ext=(f.name.split('.').pop()||'bin').toLowerCase();
+  const path=`${e.id}/${Date.now()}-${Math.random().toString(36).slice(2,7)}.${ext}`;
+  const { error:ue }=await sb.storage.from('evidence').upload(path,f,{contentType:f.type});
+  if(ue){ $('bUp').disabled=false; return toast('업로드 실패: '+ue.message); }
+  const { error:ie }=await sb.from('attachments').insert({
+    entry_id:e.id, path, mime:f.type, bytes:f.size,
+    caption:$('fCap').value.trim(), source_note:$('fSrc').value.trim(), uploaded_by:me.id });
+  $('bUp').disabled=false;
+  if(ie) return toast('저장 실패: '+ie.message);
+  toast('첨부했습니다'); openEntry(e.id);
+}
+
+/* ---------- 최근 변경 ---------- */
+async function loadRecent(){
+  const { data,error }=await sb.from('v_recent_changes').select('*').limit(120);
+  if(error){ $('rc').innerHTML=`<div class="box r">${esc(error.message)}</div>`; return; }
+  if(!data?.length){ $('rc').innerHTML='<div class="empty">아직 변경 기록이 없습니다.</div>'; return; }
+  $('rc').innerHTML=data.map(r=>`
+    <div class="rev"><div class="no">rev ${r.rev_no}</div>
+      <div class="m"><span class="op ${r.op}">${OPN[r.op]||r.op}</span>
+        <b>${esc(r.title||'')}</b>
+        ${r.edit_summary?`<br><span class="note">“${esc(r.edit_summary)}”</span>`:''}
+        <br><span class="note">${esc(r.author)} · ${ago(r.created_at)}</span></div>
+      <div style="flex:0 0 auto"><button class="s" data-go="${r.entry_id}">보기</button></div>
+    </div>`).join('');
+  $('rc').querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>openEntry(b.dataset.go));
+}
+
+/* ---------- 회원 관리 ---------- */
+async function loadMembers(){
+  const { data,error }=await sb.from('profiles').select('*').order('created_at',{ascending:false});
+  if(error){ $('mem').innerHTML=`<tbody><tr><td>${esc(error.message)}</td></tr></tbody>`; return; }
+  $('mem').innerHTML=`<thead><tr><th>이메일</th><th>카페 닉</th><th>상태</th><th>가입</th><th></th></tr></thead>
+    <tbody>${data.map(p=>`<tr>
+      <td>${esc(p.email||'')}</td><td>${esc(p.cafe_nick||p.display_name||'')}</td>
+      <td>${p.role==='admin'?'관리자':p.role==='member'?'회원':'<b style="color:var(--am)">대기</b>'}</td>
+      <td class="note">${ago(p.created_at)}</td>
+      <td>${p.id===me.id?'':`
+        ${p.role==='pending'?`<button class="s" data-ok="${p.id}">승인</button>`:''}
+        ${p.role==='member'?`<button class="s" data-no="${p.id}">해제</button>`:''}`}</td>
+    </tr>`).join('')}</tbody>`;
+  $('mem').querySelectorAll('[data-ok]').forEach(b=>b.onclick=()=>setRole(b.dataset.ok,'member'));
+  $('mem').querySelectorAll('[data-no]').forEach(b=>b.onclick=()=>setRole(b.dataset.no,'pending'));
+}
+async function setRole(id,role){
+  const { error }=await sb.from('profiles')
+    .update({role,approved_by:me.id,approved_at:new Date().toISOString()}).eq('id',id);
+  if(error) return toast('오류: '+error.message);
+  toast(role==='member'?'승인했습니다':'해제했습니다'); loadMembers();
+}
+</script>
+</body>
+</html>

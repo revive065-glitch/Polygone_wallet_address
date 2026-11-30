@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>왜 사면 많이 오르고 팔면 조금 떨어지나</title>
+<style>
+:root{--bg:#fff;--pg:#f5f6f8;--ink:#14171f;--ink2:#3d4352;--ink3:#767d8e;
+--line:#e3e6ec;--line2:#c9cfda;--bl:#1a5fd0;--bl2:#e8f0fd;--rd:#c0392b;--rd2:#fdecea;
+--gn:#1a7f4f;--gn2:#e7f5ee;--am:#a4700a;--am2:#fdf4e0}
+*{box-sizing:border-box}
+body{margin:0;background:var(--pg);color:var(--ink);font-size:15px;line-height:1.75;
+ font-family:"Inter",system-ui,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+ -webkit-text-size-adjust:100%}
+.wrap{max-width:720px;margin:0 auto;background:var(--bg);min-height:100vh;
+ padding:calc(20px + env(safe-area-inset-top)) 16px calc(44px + env(safe-area-inset-bottom));
+ padding-left:max(16px,env(safe-area-inset-left));padding-right:max(16px,env(safe-area-inset-right))}
+h1{font-size:22px;margin:0;font-weight:800;letter-spacing:-.5px;line-height:1.35}
+.sub{font-size:13px;color:var(--ink3);margin:7px 0 0}
+h2{font-size:16px;margin:32px 0 10px;font-weight:800;letter-spacing:-.2px;
+ padding-bottom:8px;border-bottom:2px solid var(--line)}
+h2 .n{display:inline-flex;width:22px;height:22px;border-radius:50%;background:var(--ink);
+ color:#fff;font-size:12px;align-items:center;justify-content:center;margin-right:8px;
+ vertical-align:1px}
+h3{font-size:14px;margin:20px 0 6px;font-weight:800;color:var(--ink2)}
+.lead{border-left:3px solid var(--rd);padding:3px 0 3px 13px;margin:16px 0;font-size:15.5px}
+.box{border-radius:13px;padding:14px 15px;margin:14px 0;font-size:14px;line-height:1.75;border:1px solid}
+.box.b{background:var(--bl2);border-color:#c4dafa;color:#123f8c}
+.box.r{background:var(--rd2);border-color:#f5c9c3;color:#8e2b1f}
+.box.g{background:var(--gn2);border-color:#bfe3d0;color:#155e3c}
+.box.a{background:var(--am2);border-color:#f0dcae;color:#6b4a06}
+table{width:100%;border-collapse:collapse;font-size:13px;margin:10px 0;display:block;overflow-x:auto}
+th,td{padding:8px 9px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap;
+ font-variant-numeric:tabular-nums}
+th:first-child,td:first-child{text-align:left}
+thead th{background:var(--pg);font-weight:700;color:var(--ink2);font-size:11.5px;
+ border-bottom:2px solid var(--line2)}
+tr.em td{background:var(--bl2);font-weight:800}
+td.gn{color:var(--gn);font-weight:700}td.rd{color:var(--rd);font-weight:700}td.d{color:var(--ink3)}
+.kpi{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:13px 0}
+.kpi .c{border:1px solid var(--line);border-radius:12px;padding:12px 13px}
+.kpi .k{font-size:11px;color:var(--ink3);font-weight:700}
+.kpi .v{font-size:23px;font-weight:800;letter-spacing:-.8px;line-height:1.2;margin-top:2px;
+ font-variant-numeric:tabular-nums}
+.kpi .s{font-size:11px;color:var(--ink3);margin-top:2px}
+.kpi .c.rd{background:var(--rd2);border-color:#f0c2bb}.kpi .c.rd .v{color:var(--rd)}
+.kpi .c.bl{background:var(--bl2);border-color:#c4dafa}.kpi .c.bl .v{color:var(--bl)}
+.step{display:flex;gap:11px;align-items:flex-start;margin:13px 0}
+.step .n{flex:0 0 24px;height:24px;border-radius:50%;background:var(--bl);color:#fff;
+ font-size:12px;font-weight:800;display:flex;align-items:center;justify-content:center;margin-top:3px}
+.step .t{font-size:14.5px;line-height:1.75}
+.fix{border:1px solid var(--line);border-left:4px solid var(--gn);border-radius:12px;
+ padding:14px 15px;margin:13px 0}
+.fix .h{font-size:15px;font-weight:800;letter-spacing:-.2px}
+.fix .w{font-size:12px;font-weight:800;color:var(--gn);letter-spacing:.04em}
+svg{display:block;width:100%;height:auto;margin:10px 0}
+.note{font-size:12px;color:var(--ink3);line-height:1.7;margin-top:8px}
+b.hl{background:#fff2a8;padding:0 3px;border-radius:3px}
+@media(max-width:430px){th,td{padding:8px 7px;font-size:12.5px}.kpi .v{font-size:20px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<h1>왜 조금 사면 많이 오르고,<br>팔아도 조금밖에 안 떨어지나</h1>
+<p class="sub">SUT · 게이트 호가창과 유동성 풀 동시 실측 · 2026-09-17</p>
+
+<p class="lead">원인은 하나입니다. <b>위쪽에는 팔 물건이 없고, 아래쪽은 누가 받치고 있습니다.</b><br>
+그래서 가격이 위로는 쉽게 뜨고 아래로는 안 빠집니다.</p>
+
+<h2><span class="n">1</span>현상 — 숫자로</h2>
+<table>
+<thead><tr><th>게이트에서</th><th>144만원 매수</th><th>144만원 매도</th></tr></thead>
+<tbody>
+<tr class="em"><td>가격 변동</td><td class="rd">+7.7%</td><td class="gn">−1.1%</td></tr>
+<tr><td>720만원이면</td><td class="rd">+30.9%</td><td class="gn">−1.1%</td></tr>
+<tr><td>1,440만원이면</td><td class="rd">+36.3%</td><td class="gn">−1.1%</td></tr>
+</tbody></table>
+<p class="note">팔 때는 금액을 10배로 올려도 −1.1%에서 멈춥니다. 그 자리에 두꺼운 매수벽이 있기 때문입니다.</p>
+
+<h2><span class="n">2</span>호가창을 그려보면 한눈에 보입니다</h2>
+<svg viewBox="0 0 400 210" role="img" aria-label="현재가 위아래 호가 두께 비교">
+  <text x="200" y="12" font-size="10.5" fill="#767d8e" text-anchor="middle">현재가 ±5% 구간에 쌓여 있는 금액</text>
+  <!-- 매도 쪽 -->
+  <text x="6" y="40" font-size="11" font-weight="700" fill="#c0392b">위 (팔겠다는 물건)</text>
+  <rect x="6" y="48" width="4" height="22" rx="2" fill="#c0392b"/>
+  <text x="18" y="63" font-size="13" font-weight="800" fill="#14171f">$962</text>
+  <text x="76" y="63" font-size="11" fill="#767d8e">← 이게 전부입니다</text>
+  <!-- 현재가 -->
+  <line x1="0" y1="90" x2="400" y2="90" stroke="#14171f" stroke-width="2"/>
+  <text x="6" y="85" font-size="11" font-weight="800" fill="#14171f">지금 가격 $0.3668</text>
+  <!-- 매수 쪽 -->
+  <text x="6" y="116" font-size="11" font-weight="700" fill="#1a5fd0">아래 (사겠다는 돈)</text>
+  <rect x="6" y="124" width="330" height="22" rx="4" fill="#1a5fd0"/>
+  <text x="344" y="139" font-size="13" font-weight="800" fill="#14171f">$52,447</text>
+  <text x="6" y="172" font-size="12" font-weight="800" fill="#14171f">아래가 위보다 54.5배 두껍습니다</text>
+  <text x="6" y="192" font-size="11" fill="#767d8e">현재가 ±1%만 보면 더 심합니다 — 매수 $202 / 매도 $0</text>
+</svg>
+
+<div class="box b">
+<b>매수벽 세 덩어리가 바로 아래 있습니다.</b><br>
+−1.1%에 51,000개 · −2.3%에 40,000개 · −3.1%에 40,253개. 합쳐서 약 $47,000입니다.<br>
+개인이 우연히 낸 주문이라면 이렇게 딱 떨어지는 크기로 나란히 서지 않습니다.
+</div>
+
+<div class="box r">
+<b>반대로 위쪽은 +36%까지 비어 있습니다.</b><br>
+현재가에서 가장 가까운 의미 있는 매도호가가 <b>$0.50(+36.3%)</b>입니다.
+그 사이에는 사실상 아무것도 없습니다.
+</div>
+
+<h2><span class="n">3</span>왜 이렇게 됐나 — 두 가지 이유</h2>
+
+<div class="step"><div class="n">1</div><div class="t">
+<b>SUT를 가진 사람이 팔 이유가 없습니다.</b><br>
+회원들은 슈퍼세이브·NSS 참여와 매주 Duty 재참여에 SUT를 <b>내야</b> 합니다.
+파는 쪽이 아니라 사는 쪽입니다. 그래서 위쪽 매도호가가 채워지지 않습니다.</div></div>
+
+<div class="step"><div class="n">2</div><div class="t">
+<b>아래는 누군가 받치고 있습니다.</b><br>
+매수벽 $47,000이 −1%~−3% 구간에 몰려 있습니다. 이게 있는 한 웬만큼 팔아도
+가격이 그 밑으로 안 내려갑니다.</div></div>
+
+<div class="box a">
+<b>둘이 겹치면 이런 시장이 됩니다</b> — 파는 사람은 없고 받치는 돈만 있으니,
+조금만 사도 위로 튀고 아무리 팔아도 −1.1%에서 멈춥니다.
+<b>비대칭은 결과이지 원인이 아닙니다.</b>
+</div>
+
+<h2><span class="n">4</span>중요한 구분 — 풀은 멀쩡합니다</h2>
+<p>같은 시각 유동성 풀에서 똑같이 계산해봤습니다.</p>
+<table>
+<thead><tr><th>144만원 거래</th><th>사면</th><th>팔면</th><th>대칭인가</th></tr></thead>
+<tbody>
+<tr><td>유동성 풀</td><td class="rd">+2.3%</td><td class="gn">−2.2%</td><td class="gn">대칭</td></tr>
+<tr><td>게이트</td><td class="rd">+7.7%</td><td class="gn">−1.1%</td><td class="rd">7배 비대칭</td></tr>
+</tbody></table>
+<div class="box g">
+풀은 구조상 양쪽이 자동으로 같습니다. <b>문제는 게이트 호가창에만 있습니다.</b><br>
+그래서 해법도 거기에 있습니다.
+</div>
+
+<h2><span class="n">5</span>왜 이게 문제인가</h2>
+<div class="kpi">
+  <div class="c rd"><div class="k">올라간 가격의 실체</div><div class="v">허상</div>
+    <div class="s">위에 매도벽이 없어서 오른 것<br>매수가 들어와서 오른 게 아님</div></div>
+  <div class="c bl"><div class="k">매수벽이 걷히면</div><div class="v">−44%</div>
+    <div class="s">09-09 $0.5603 → 09-16 $0.3131<br>8일 만에 실제로 일어났습니다</div></div>
+</div>
+<p><b>얇아서 잘 오르는 가격은 얇아서 잘 떨어집니다.</b>
+받치는 돈이 빠지는 순간 아래에도 아무것도 없다는 게 드러납니다. 이미 한 번 겪었습니다.</p>
+<p>회원 입장에서는 "SUT가 올랐다"는 숫자가 <b>실제로 그 값에 팔 수 있는지</b>와 무관해집니다.
+1,440만원어치를 팔려 해도 매수벽 $47,000을 넘는 순간 받아줄 곳이 없습니다.
+그리고 이 비대칭을 가장 먼저 먹는 건 단타봇입니다.</p>
+
+<h2><span class="n">6</span>회사가 할 수 있는 것 — 우선순위대로</h2>
+
+<div class="fix">
+  <div class="w">1순위 · 돈이 가장 적게 듭니다</div>
+  <div class="h">게이트 위쪽에 매도호가를 깐다</div>
+  <p style="margin:6px 0 0">지금 ±5% 위에 $962뿐입니다. 여기에 SUT를 단계적으로 걸어두면 됩니다.</p>
+  <table>
+  <thead><tr><th>±5%에 까는 금액</th><th>필요 SUT</th><th>비대칭</th></tr></thead>
+  <tbody>
+  <tr><td>지금</td><td class="d">—</td><td class="rd">54.5배</td></tr>
+  <tr><td>$10,000</td><td>26,418개</td><td>4.8배</td></tr>
+  <tr class="em"><td>$30,000</td><td>79,255개</td><td>1.7배</td></tr>
+  <tr><td>$50,000</td><td>132,092개</td><td class="gn">1.0배 (균형)</td></tr>
+  </tbody></table>
+  <p class="note">비싸지면 팔리고, 그 돈으로 다시 아래에서 삽니다. 물량이 나가는 게 아니라 <b>왕복</b>합니다.
+  회사 보유 SUT가 수금지갑에만 1,168만 개 있으므로 물량 부담은 없습니다.</p>
+</div>
+
+<div class="fix">
+  <div class="w">2순위 · 돈을 더 안 쓰고 효율만 올립니다</div>
+  <div class="h">게이트 매수벽 $47,000을 풀로 옮긴다</div>
+  <p style="margin:6px 0 0">지금 그 돈은 <b>아래쪽 방어에만</b> 쓰입니다. 가격이 오를 때는 아무 일도 안 합니다.
+  같은 돈을 풀에 넣으면 <b>위아래를 동시에</b> 받칩니다.</p>
+  <table>
+  <thead><tr><th></th><th>144만원 매수</th><th>1,440만원 매도</th></tr></thead>
+  <tbody>
+  <tr><td>지금 (풀 단독)</td><td class="rd">+2.3%</td><td class="gn">−19.3%</td></tr>
+  <tr class="em"><td>$47,000 풀로 이전</td><td class="rd">+1.4%</td><td class="gn">−12.6%</td></tr>
+  </tbody></table>
+  <p class="note">한 번 넣은 자본이 양방향으로 일합니다. 같은 돈으로 두 배 값어치를 합니다.</p>
+</div>
+
+<div class="fix">
+  <div class="w">3순위 · 돈이 듭니다</div>
+  <div class="h">풀 유동성 자체를 키운다</div>
+  <table>
+  <thead><tr><th>풀 총가치</th><th>144만원 매수</th><th>720만원 매수</th><th>1,440만원 매도</th></tr></thead>
+  <tbody>
+  <tr><td>$79,360 (지금)</td><td class="rd">+2.3%</td><td class="rd">+11.7%</td><td class="gn">−19.3%</td></tr>
+  <tr><td>$158,721 (2배)</td><td>+1.1%</td><td>+5.8%</td><td>−10.5%</td></tr>
+  <tr class="em"><td>$238,081 (3배)</td><td>+0.8%</td><td>+3.8%</td><td>−7.2%</td></tr>
+  <tr><td>$396,802 (5배)</td><td class="gn">+0.5%</td><td class="gn">+2.3%</td><td class="gn">−4.4%</td></tr>
+  </tbody></table>
+  <p class="note">"1,000만원 거래에 5% 이내"를 목표로 잡으면 풀 총가치 <b>약 $285,000 추가</b>가 필요합니다.</p>
+</div>
+
+<div class="box b">
+<b>세 가지를 같이 해야 의미가 있습니다.</b><br>
+1순위만 하면 위가 막혀서 못 오르고, 2·3순위만 하면 비대칭이 그대로입니다.
+<b>위에 팔 물건을 깔고, 아래 받치는 돈을 풀로 옮기고, 풀을 키우는 것</b> — 순서대로 하면
+같은 자본으로 훨씬 건강한 시장이 됩니다.
+</div>
+
+<h2><span class="n">7</span>나중에 기준가를 올릴 때</h2>
+<p>슈퍼세이브 참여에 필요한 SUT 수량을 줄이거나 기준가를 올리면,
+<b>풀 레인지와 거래소 호가를 같이 옮겨야 합니다.</b> 안 옮기면 새 기준가 밑에
+낡은 매도벽이 남아 가격을 눌러버립니다.</p>
+<p>순서는 이렇습니다.</p>
+<div class="step"><div class="n">1</div><div class="t">풀 레인지를 새 기준가 중심으로 다시 잡는다</div></div>
+<div class="step"><div class="n">2</div><div class="t">거래소 매도호가를 새 기준가 위로 다시 깐다</div></div>
+<div class="step"><div class="n">3</div><div class="t">매수벽도 새 기준가 −1~−10%로 함께 올린다</div></div>
+<p class="note">셋 중 하나라도 빠지면 그 자리가 저항선이 되어 발표한 기준가에 시장이 안 따라옵니다.</p>
+
+<h2>확인된 것과 아닌 것</h2>
+<table>
+<thead><tr><th>내용</th><th>상태</th></tr></thead>
+<tbody>
+<tr><td>±5% 매수 $52,447 / 매도 $962</td><td class="gn">실측</td></tr>
+<tr><td>매수벽 3개 ($47,000, −1.1~−3.1%)</td><td class="gn">실측</td></tr>
+<tr><td>풀은 대칭 (+2.3% / −2.2%)</td><td class="gn">실측</td></tr>
+<tr><td>09-09~09-16 −44%</td><td class="gn">실측</td></tr>
+<tr><td>매수벽을 회사가 걸었다</td><td class="d">추정 — 주문 패턴 근거</td></tr>
+<tr><td>회원이 안 팔아서 매도호가가 빈다</td><td class="d">추정 — 제도 구조상 정합적</td></tr>
+</tbody></table>
+
+<p class="note" style="margin-top:22px">데이터 · Gate.io 공개 API 호가창(1,000단계) + 폴리곤 온체인 풀 상태(slot0·liquidity) 직접 계산.
+호가창은 계속 바뀌므로 위 값은 2026-09-17 시점입니다.<br>
+실제 체결에는 수수료와 미끄러짐이 추가로 붙습니다. 제 계산이 틀린 부분이 있다면 지적해 주시면 감사하겠습니다.</p>
+
+</div>
+</body>
+</html>

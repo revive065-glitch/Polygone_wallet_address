@@ -174,7 +174,7 @@ pre b{color:var(--tx);font-weight:700}
 <h1>무엇이 어디에 있나</h1>
 <p class="lede">여기 있는 자료는 전부 하나의 이야기에서 갈라져 나온 것들입니다.
 어느 탭이 무엇을 알려주는지, 어떤 순서로 읽으면 되는지, 그리고 그 일들이 언제 일어났는지 한 장에 모았습니다.
-<br>기준 2026-09-08 · 폴리곤 온체인 실측</p>
+<br>기준 2026-11-30 · 폴리곤 온체인 실측 (9월 이전 자료는 보관함에 있습니다)</p>
 
 <div class="card hi">
   <div class="kh">전체를 세 문장으로</div>
@@ -192,6 +192,11 @@ pre b{color:var(--tx);font-weight:700}
   <div class="gh"><u style="background:var(--g4)"></u><b>회사 돈은 어디로 갔나</b></div>
   <p class="gs">받은 돈과 나간 돈을 끝까지 따라간 기록. 가장 무거운 이야기입니다.</p>
   <div class="cards">
+    <button class="tc" data-go="nov30">
+      <div class="n">최신 · 11월 30일</div><div class="h">230만 이동</div>
+      <p class="p">회원 참여금 금고에서 나간 230만이 거래소 두 곳과 새 금고로 나뉜 경로. 지금 잔액은 열 때마다 새로 읽습니다.</p>
+      <div class="k"><b>알 수 있는 것</b> — 참여금이 지금 어디에 있는지</div>
+    </button>
     <button class="tc" data-go="money">
       <div class="n">추적</div><div class="h">회사 자금 흐름</div>
       <p class="p">2억 5,960만의 출처와 행선지. 거래소 왕복 구조, 2~3월 8,078만 추적, 지급정지 당일의 자금 이동.</p>
@@ -205,34 +210,6 @@ pre b{color:var(--tx);font-weight:700}
   </div>
 </div>
 
-<div class="grp g3">
-  <div class="gh"><u style="background:var(--g3)"></u><b>SUT는 왜 안 오르나</b></div>
-  <p class="gs">네 편이 이어지는 한 편의 글입니다. 위에서부터 읽으면 순서가 맞습니다.</p>
-  <div class="cards">
-    <button class="tc" data-go="easy">
-      <div class="n">1편 · 입문</div><div class="h">쉽게 보기</div>
-      <p class="p">과일가게 이야기 10컷. <b>풀과 거래소가 뭐가 다른지</b>부터 시작해서, 왜 조금만 사고팔아도 값이 확 움직이는지까지.</p>
-      <div class="k"><b>알 수 있는 것</b> — 유동성이 얇다는 게 무슨 뜻인지</div>
-    </button>
-    <button class="tc" data-go="sut">
-      <div class="n">2편 · 진단</div><div class="h">SUT 공급과 가격</div>
-      <p class="p">사람들의 SUT가 어디서 오는지, 언제 마르는지, 마르면 가격에 무슨 일이 생기는지.</p>
-      <div class="k"><b>알 수 있는 것</b> — 9월 28일이 왜 분기점인지</div>
-    </button>
-    <button class="tc" data-go="lp">
-      <div class="n">3편 · 처방</div><div class="h">유동성 예치 방법</div>
-      <p class="p">파는 게 아니라 넣는 것. 어느 풀에 어떤 방식으로, 테더 한 푼 없이 하는 법까지 실제 절차로.</p>
-      <div class="k"><b>알 수 있는 것</b> — 회사가 지금 할 수 있는 가장 값싼 조치</div>
-    </button>
-    <button class="tc" data-go="rep">
-      <div class="n">4편 · 검토</div><div class="h">풀 운영 검토 보고서</div>
-      <p class="p">지금 풀은 누가 굴리나. 회사가 직접 운영할 때의 이점 7가지, 위험 8가지, 법적 제한.</p>
-      <div class="k"><b>알 수 있는 것</b> — 3편의 처방을 실제로 할 때의 득실</div>
-    </button>
-  </div>
-  <div class="seq"><b>읽는 순서</b> 쉽게 보기 → SUT 공급과 가격 → 유동성 예치 방법 → 풀 운영 검토 보고서</div>
-</div>
-
 <div class="grp g2">
   <div class="gh"><u style="background:var(--g2)"></u><b>지금 이 순간</b></div>
   <p class="gs">열 때마다 체인에서 직접 읽어 오는 실시간 자료입니다.</p>
@@ -242,10 +219,32 @@ pre b{color:var(--tx);font-weight:700}
       <p class="p">오늘 들어온 SUT, 일별 30일, 월별 추이, 회사가 지금 들고 있는 각 자산과 감시 항목.</p>
       <div class="k"><b>알 수 있는 것</b> — 오늘 회사 지갑에 무슨 일이 있었는지</div>
     </button>
+    <button class="tc" data-go="watch">
+      <div class="n">실시간</div><div class="h">회사 잔고 감시</div>
+      <p class="p">회사 금고들의 잔고와 들어온 돈을 블록체인에서 바로 읽어 보여줍니다.</p>
+      <div class="k"><b>알 수 있는 것</b> — 회사가 지금 얼마를 들고 있는지</div>
+    </button>
+    <button class="tc" data-go="shift">
+      <div class="n">실시간</div><div class="h">시장 전환 추적</div>
+      <p class="p">회원 재고가 마르고 SUT를 시장에서 사야 하는 시점을, 회사 창구와 금고 잔고로 지켜봅니다.</p>
+      <div class="k"><b>알 수 있는 것</b> — SUT 수요가 시장으로 넘어오고 있는지</div>
+    </button>
     <button class="tc" data-go="mpc">
       <div class="n">사건</div><div class="h">MPC 10억 이동</div>
       <p class="p">9월 4일 금고에서 나간 총발행량의 10%. 스왑할 때 베스팅이 실제로 뜻하는 것.</p>
       <div class="k"><b>알 수 있는 것</b> — 새로 등장한 토큰이 어떻게 움직이는지</div>
+    </button>
+  </div>
+</div>
+
+<div class="grp g3">
+  <div class="gh"><u style="background:var(--g3)"></u><b>SUT 가격은 왜 이렇게 움직이나</b></div>
+  <p class="gs">숫자보다 그림으로 감을 잡는 설명입니다.</p>
+  <div class="cards">
+    <button class="tc" data-go="impact">
+      <div class="n">쉽게 보기</div><div class="h">얼마 사면 얼마 오르나</div>
+      <p class="p">SUT 호가창이 얼마나 얇은지, 조금만 사고팔아도 값이 왜 크게 움직이는지 MSQ와 비교했습니다.</p>
+      <div class="k"><b>알 수 있는 것</b> — 시장 규모가 가격에 주는 영향</div>
     </button>
   </div>
 </div>
@@ -272,9 +271,9 @@ pre b{color:var(--tx);font-weight:700}
 <div class="path">
   <p class="q">처음 오셨다면</p>
   <ol>
-    <li><b>쉽게 보기</b> — 숫자 없이 그림으로 감을 잡습니다</li>
+    <li><b>11/30 230만 이동</b> — 가장 최근에 일어난 일</li>
     <li>아래 <b>타임라인</b> — 무슨 일이 언제 있었는지</li>
-    <li><b>SUT 공급과 가격</b> — 앞으로 무엇이 예정돼 있는지</li>
+    <li><b>실시간 대시보드</b> — 지금은 어떤 상태인지</li>
   </ol>
 </div>
 <div class="path">
@@ -295,7 +294,7 @@ pre b{color:var(--tx);font-weight:700}
 </div>
 
 <h2><span class="no">3</span>시간순으로 보면</h2>
-<p>점 색깔은 위 분류와 같습니다. 테두리만 있는 점은 <b>아직 오지 않은 일</b>입니다.</p>
+<p>점 색깔은 위 분류와 같습니다. "보관함 자료" 버튼은 9월에 만든 예전 자료를 새 창으로 엽니다.</p>
 
 <div class="era">1기 · 쌓이던 시기 <em>— 2024 ~ 2025년 9월</em></div>
 <div class="tl">
@@ -303,7 +302,7 @@ pre b{color:var(--tx);font-weight:700}
     <div class="d">2024-03-19</div>
     <div class="t">SUT 5,000만 개 소각 · 5,000만 개 3년 락업</div>
     <p class="x">발행량 2억 3,840만 중 1억 개를 묶었습니다. 그 뒤 2년 반 동안 가격은 0.19달러였습니다.</p>
-    <button class="pill" data-go="sut">SUT 공급과 가격에서 →</button>
+    <button class="pill" data-href="SUT_공급과_가격.html">보관함 자료 (SUT 공급과 가격) ↗</button>
   </div>
   <div class="ev c4">
     <div class="d">2025-06 ~ 09</div>
@@ -319,7 +318,7 @@ pre b{color:var(--tx);font-weight:700}
     <div class="d">2025-11-01</div>
     <div class="t">유니스왑 SUT 주풀 개설</div>
     <p class="x">회사가 아니라 개인 지갑이 만들었습니다. 수수료 1% 구간이고, 지금까지 순공급은 마이너스 3만 8천 개입니다.</p>
-    <button class="pill" data-go="rep">풀 운영 검토 보고서에서 →</button>
+    <button class="pill" data-href="SUT_유동성풀_운영보고서.html">보관함 자료 (풀 운영 검토 보고서) ↗</button>
   </div>
   <div class="ev c2">
     <div class="d">2025-12 ~ 2026-02</div>
@@ -343,7 +342,7 @@ pre b{color:var(--tx);font-weight:700}
     <div class="d">2026-03 ~ 04</div>
     <div class="t">앱에서 KWT → SUT 전환이 막힘</div>
     <p class="x">이때부터 회원은 SUT를 시장·P2P에서 직접 구해야 합니다. 개인 재고를 헐어 쓰기 시작한 지점입니다.</p>
-    <button class="pill" data-go="sut">SUT 공급과 가격에서 →</button>
+    <button class="pill" data-href="SUT_공급과_가격.html">보관함 자료 (SUT 공급과 가격) ↗</button>
   </div>
 </div>
 
@@ -378,13 +377,13 @@ pre b{color:var(--tx);font-weight:700}
   </div>
 </div>
 
-<div class="era">4기 · 지금 <em>— 2026년 7월 ~ 9월</em></div>
+<div class="era">4기 · 여름 <em>— 2026년 7월 ~ 9월</em></div>
 <div class="tl">
   <div class="ev c3">
     <div class="d">2026-07-20</div>
     <div class="t">SUT 컨트랙트 소유권 포기 (owner = 0x0)</div>
     <p class="x">이제 아무도 추가 발행·정지·블랙리스트를 할 수 없습니다. 공급은 1억 8,840만 개로 고정됐습니다.</p>
-    <button class="pill" data-go="sut">SUT 공급과 가격에서 →</button>
+    <button class="pill" data-href="SUT_공급과_가격.html">보관함 자료 (SUT 공급과 가격) ↗</button>
   </div>
   <div class="ev c2">
     <div class="d">2026-09-04</div>
@@ -396,29 +395,45 @@ pre b{color:var(--tx);font-weight:700}
     <div class="d">2026-09-05</div>
     <div class="t">SUT 소요량 1,800개 → 900개로 변경</div>
     <p class="x">1,000달러당 필요 개수가 절반이 됐지만, 달러 부담은 576 → 573으로 거의 그대로입니다.</p>
-    <button class="pill" data-go="sut">SUT 공급과 가격에서 →</button>
+    <button class="pill" data-href="SUT_공급과_가격.html">보관함 자료 (SUT 공급과 가격) ↗</button>
   </div>
   <div class="ev c4">
     <div class="d">2026-09-07</div>
     <div class="t">회사 매도지갑이 1만 개를 팔아 1분 만에 −13.9%</div>
     <p class="x">이틀 전 MPC금고에서 20만 개를 받은 지갑입니다. 다음 날 2,000개를 한 번 더 팔았습니다.</p>
-    <button class="pill" data-go="easy">왜 이렇게 되는지 →</button>
+    <button class="pill" data-href="SUT_쉽게보기.html">보관함 자료 (왜 이렇게 되는지) ↗</button>
   </div>
 </div>
 
-<div class="era">앞으로 · 예상 <em>— 재고와 소비 속도로 계산한 시점</em></div>
+<div class="era">5기 · 참여금이 다시 움직이다 <em>— 2026년 11월</em></div>
+<div class="tl">
+  <div class="ev c4">
+    <div class="d">2026-11-23</div>
+    <div class="t">참여금 금고 → 회사 운영지갑 B → Safe 금고① 40만 달러</div>
+    <p class="x">한 시간 만에 옮겨졌습니다. 이 금고는 한 사람이 혼자 서명해서 꺼낼 수 있는 구조입니다.</p>
+    <button class="pill" data-go="nov30">11/30 230만 이동 4장 →</button>
+  </div>
+  <div class="ev c4 big">
+    <div class="d">2026-11-30</div>
+    <div class="t">참여금 금고에서 230만 달러 출금 → Gate · Bitget · 새 금고</div>
+    <p class="x">이달 다른 출금보다 몇 배에서 수십 배 큰 금액입니다. 약 125만은 아직 회사 운영지갑에 있습니다.</p>
+    <button class="pill" data-go="nov30">11/30 230만 이동 →</button>
+  </div>
+</div>
+
+<div class="era">9월 당시의 예상 <em>— 재고와 소비 속도로 계산했던 시점 (지난 일)</em></div>
 <div class="tl">
   <div class="ev fu">
     <div class="d">2026-09-28 주 (예상)</div>
     <div class="t">개인 재고가 마르기 시작 — 시장 매수 비중 17%</div>
     <p class="x">회원·허브 지갑에 남은 648만 개를 지난주 127만 개 썼습니다. 소요량은 Duty·DCR 때문에 <b>매주 늘어납니다.</b></p>
-    <button class="pill" data-go="sut">계산 근거 →</button>
+    <button class="pill" data-href="SUT_공급과_가격.html">보관함 자료 (계산 근거) ↗</button>
   </div>
   <div class="ev fu">
     <div class="d">2026-10-05 주 (예상)</div>
     <div class="t">시장 매수 비중 82% — 한 주 만에 뒤집힘</div>
     <p class="x">많이 넣는 사람일수록 먼저 마르기 때문에 서서히 늘지 않습니다. 하필 그 주 월요일이 참가자가 가장 몰리는 날입니다.</p>
-    <button class="pill" data-go="lp">그 전에 할 수 있는 일 →</button>
+    <button class="pill" data-href="SUT_유동성_예치방법.html">보관함 자료 (그 전에 할 수 있는 일) ↗</button>
   </div>
 </div>
 
@@ -432,11 +447,12 @@ pre b{color:var(--tx);font-weight:700}
 
 </div>
 <script>
-const MAP={money:'회사_자금흐름_추적.html',mine:'광산_채무상환_계산.html',easy:'SUT_쉽게보기.html',
+const MAP={shift:'시장전환_추적.html',impact:'얼마사면_얼마오르나.html',nov30:'회사_230만_이동_1130.html',watch:'회사잔고_유입감시.html',money:'회사_자금흐름_추적.html',mine:'광산_채무상환_계산.html',easy:'SUT_쉽게보기.html',
 sut:'SUT_공급과_가격.html',lp:'SUT_유동성_예치방법.html',rep:'SUT_유동성풀_운영보고서.html',
 dash:'실시간_대시보드.html',mpc:'MPC_오늘의_이동과_베스팅.html',calc:'이관_주정산_계산기.html',
 debt:'통화별_잔여채무.html'};
 document.addEventListener('click',e=>{
+  const h=e.target.closest('[data-href]'); if(h){ window.open(encodeURI(h.dataset.href),'_blank','noopener'); return; }
   const b=e.target.closest('[data-go]'); if(!b) return;
   const id=b.dataset.go;
   try{ if(window.parent&&window.parent!==window){ window.parent.postMessage({go:id},'*'); return; } }catch(err){}

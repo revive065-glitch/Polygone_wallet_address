@@ -66,63 +66,20 @@ background:var(--bg);transition:opacity .2s;pointer-events:none}
    탭 켜고 끄기 — on 을 true / false 로만 바꾸면 됩니다.
    순서를 바꾸려면 줄 위치를 옮기면 그대로 반영됩니다.
    ══════════════════════════════════════════════════════════ */
-const GROUPS={home:'--g0',calc:'--g1',now:'--g2',sut:'--g3',money:'--g4'};
+const GROUPS={now:'--g2',money:'--g4'};
 const TABS=[
- {on:true, g:'home', id:'home', t:'개요',            f:'개요.html',
-  d:'무엇이 어디에 있나 — 네 갈래 분류 · 읽는 순서 · 시간순 타임라인'},
+ {on:true, g:'now',  id:'now',   t:'회사 현황',        f:'회사_현황.html',
+  d:'회원 → 회사 SUT·USDT 유입세 · 정산 지급 · 큰 출금 · 회사 지갑 잔액 · SUT 시장 전환'},
 
- {on:true, g:'calc', id:'calc',  t:'이관 계산기',      f:'이관_주정산_계산기.html',
-  d:'내 숫자 · 잔신을 넣으면 이관 후 매주 받는 금액이 나옵니다'},
+ {on:true, g:'money',id:'money', t:'회사 돈 추적',      f:'회사_230만_이동_1130.html',
+  d:'회사 돈이 어디로 갔나 — 최신: 11/30 참여금 230만 이동 · 이전 기록은 맨 아래'},
 
- {on:true, g:'calc', id:'debt',  t:'통화별 잔여 채무',  f:'통화별_잔여채무.html',
-  d:'내 숫자 · KWT · 테더 · NSS 셋으로 나눈 회사의 신용대금'},
-
- {on:true, g:'now',  id:'dash',  t:'실시간 대시보드',   f:'실시간_대시보드.html',
-  d:'지금 이 순간 · 오늘 유입 · 일별 30일 · 회사 보유금 · 감시 항목'},
-
- {on:true, g:'now',  id:'mpc',   t:'MPC 10억 이동',   f:'MPC_오늘의_이동과_베스팅.html',
-  d:'지금 이 순간 · 9월 4일 금고에서 나간 총발행 10%와 베스팅의 뜻'},
-
- {on:true, g:'sut',  id:'easy',  t:'① 쉽게 보기',      f:'SUT_쉽게보기.html',
-  d:'SUT 1편 · 과일가게 이야기 — 풀과 거래소가 뭐가 다른지부터, 왜 값이 확 움직이나'},
-
- {on:true, g:'sut',  id:'sut',   t:'② SUT 공급과 가격', f:'SUT_공급과_가격.html',
-  d:'SUT 2편 · 어디서 오는지 · 언제 마르는지 · 마르면 가격에 무엇이 일어나는지'},
-
- {on:true, g:'sut',  id:'lp',    t:'③ 유동성 예치 방법', f:'SUT_유동성_예치방법.html',
-  d:'SUT 3편 · 파는 게 아니라 넣는 것 — 테더 0원으로 하는 방법까지'},
-
- {on:true, g:'sut',  id:'rep',   t:'④ 풀 운영 검토',    f:'SUT_유동성풀_운영보고서.html',
-  d:'SUT 4편 · 회사가 직접 풀을 운영할 때의 이점 7 · 위험 8 · 제한사항'},
-
- {on:true, g:'money',id:'money', t:'회사 자금 흐름',    f:'회사_자금흐름_추적.html',
-  d:'회사 돈 · 어디서 왔고 어디로 갔나 — 8,078만 추적 · 회사 설명과의 대조'},
-
- {on:true, g:'money',id:'mine',  t:'광산 상환 가능선',  f:'광산_채무상환_계산.html',
-  d:'회사 돈 · MPC 100억 개로 한 번에 갚으려면 광산에서 얼마가 나와야 하나'},
-
- /* ── 아래는 꺼둔 탭 — on 을 true 로 바꾸면 켜집니다 ── */
-
- {on:false, g:'sut', id:'dow',     t:'요일 쏠림과 가격',  f:'SUT_요일별_가격시나리오.html',
-  d:'「SUT 공급과 가격」에 병합됨 — 요일 원자료가 따로 필요할 때만'},
- {on:false, g:'sut', id:'src',     t:'SUT 출처와 고갈',  f:'SUT_공급원과_고갈시점.html',
-  d:'「SUT 공급과 가격」에 병합됨'},
- {on:false, g:'now', id:'sutflow', t:'월별 SUT 유입량',  f:'월별_SUT_유입량.html',
-  d:'실시간 대시보드에 병합됨 — 월별 원자료가 따로 필요할 때만 켜십시오'},
- {on:false, g:'now', id:'registry',t:'지갑 등록소',      f:'wallet_address_arc.html',
-  d:'폴리곤스캔 주소에 커뮤니티 이름표를 덧씌운 등록소'},
- {on:false, g:'calc',id:'evidence',t:'주정산 산출근거',   f:'주정산_산출근거.html',
-  d:'누구나 다시 확인할 수 있는 계산 근거'},
- {on:false, g:'sut', id:'nssflow', t:'NSS SUT 투입',    f:'NSS_SUT_투입흐름.html',
-  d:'6월 1일 이후 13주 실측과 향후 52주 예측'},
- {on:false, g:'sut', id:'sutmove', t:'SUT를 움직인 돈',  f:'SUT_가격을_움직인_돈.html',
-  d:'3일간 41% 상승에 실제로 들어간 금액'},
- {on:false, g:'sut', id:'sutpx',   t:'SUT 가격 시나리오',f:'SUT_가격_시나리오.html',
-  d:'재참여 물량을 시장에서 조달할 때의 가격 경로'},
- {on:false, g:'money',id:'rank',   t:'순증 수령자 랭킹', f:'순증_수령자_랭킹.html',
-  d:'받은 권리에서 낸 돈을 뺀 순증 랭킹과 조직 계보'},
- {on:false, g:'money',id:'repay',  t:'상환 시나리오',    f:'상환_시나리오.html',
-  d:'분할 상환과 강제 재참여 경로 비교'},
+ /* ── 보관함(예전 자료) — 다시 보이게 하려면 on 을 true 로, 파일은 보관함/ 에 있습니다 ── */
+ {on:false, g:'money',id:'old',  t:'회사 자금 흐름(9월)', f:'보관함/회사_자금흐름_추적.html', d:'9월 자료'},
+ {on:false, g:'now', id:'calc',  t:'이관 계산기',      f:'보관함/이관_주정산_계산기.html', d:'9월 자료'},
+ {on:false, g:'now', id:'debt',  t:'통화별 잔여 채무',  f:'보관함/통화별_잔여채무.html',   d:'9월 자료'},
+ {on:false, g:'now', id:'dash',  t:'실시간 대시보드(옛)', f:'보관함/실시간_대시보드.html', d:'회사 현황에 병합됨'},
+ {on:false, g:'now', id:'home',  t:'개요(옛)',         f:'보관함/개요.html',            d:'11월 기준 안내'},
 ];
 /* ════════════════════ 아래는 건드리지 않으셔도 됩니다 ════════════════════ */
 const ON=TABS.filter(t=>t.on);

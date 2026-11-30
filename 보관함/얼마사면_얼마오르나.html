@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>얼마 사면 얼마 오르나</title>
+<style>
+:root{color-scheme:light;
+ --surface-1:#fcfcfb; --bg:#f2f2ef; --card:#fff;
+ --text-primary:#0b0b0b; --text-secondary:#52514e; --text-muted:#86857f;
+ --line:#e3e3df; --line2:#cfcfc9; --grid:#e9e9e5;
+ --up:#d03b3b;   /* 상승 — 빨강 */
+ --dn:#2a78d6;   /* 하락 — 파랑 */
+ --up-soft:#fdecea; --dn-soft:#e8f0fd; --mid:#f0efec}
+@media(prefers-color-scheme:dark){:root:where(:not([data-theme="light"])){color-scheme:dark;
+ --surface-1:#1a1a19; --bg:#121211; --card:#1f1f1e;
+ --text-primary:#fff; --text-secondary:#c3c2b7; --text-muted:#8f8e86;
+ --line:#343431; --line2:#4a4a46; --grid:#2b2b29;
+ --up:#d94f47; --dn:#3987e5;
+ --up-soft:#2e1c1a; --dn-soft:#141f2e; --mid:#383835}}
+:root[data-theme="dark"]{color-scheme:dark;
+ --surface-1:#1a1a19; --bg:#121211; --card:#1f1f1e;
+ --text-primary:#fff; --text-secondary:#c3c2b7; --text-muted:#8f8e86;
+ --line:#343431; --line2:#4a4a46; --grid:#2b2b29;
+ --up:#d94f47; --dn:#3987e5;
+ --up-soft:#2e1c1a; --dn-soft:#141f2e; --mid:#383835}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text-primary);font-size:15px;line-height:1.7;
+ font-family:"Inter",system-ui,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+ -webkit-text-size-adjust:100%}
+.wrap{max-width:720px;margin:0 auto;background:var(--surface-1);min-height:100vh;
+ padding:calc(20px + env(safe-area-inset-top)) 16px calc(46px + env(safe-area-inset-bottom));
+ padding-left:max(16px,env(safe-area-inset-left));padding-right:max(16px,env(safe-area-inset-right))}
+h1{font-size:23px;margin:0;font-weight:800;letter-spacing:-.5px;line-height:1.3}
+.sub{font-size:13.5px;color:var(--text-secondary);margin:7px 0 0;line-height:1.65}
+h2{font-size:15.5px;margin:34px 0 4px;font-weight:800;letter-spacing:-.2px}
+h2 .n{color:var(--text-muted);margin-right:7px;font-variant-numeric:tabular-nums}
+.cap{font-size:12.5px;color:var(--text-secondary);margin:2px 0 12px;line-height:1.6}
+.hero{border:1px solid var(--line);border-radius:14px;background:var(--card);
+ padding:16px 17px;margin:18px 0 6px}
+.hero .k{font-size:11.5px;font-weight:700;color:var(--text-muted);letter-spacing:.04em}
+.hero .v{font-size:42px;font-weight:800;letter-spacing:-1.6px;line-height:1.1;margin:2px 0 0;
+ font-variant-numeric:tabular-nums}
+.hero .d{font-size:13px;color:var(--text-secondary);margin-top:5px}
+.lead{border-left:3px solid var(--up);padding:2px 0 2px 13px;margin:16px 0;
+ font-size:15px;line-height:1.7}
+.chart{border:1px solid var(--line);border-radius:14px;background:var(--card);
+ padding:14px 12px 10px;margin:10px 0}
+.lg{display:flex;gap:16px;flex-wrap:wrap;font-size:12px;color:var(--text-secondary);
+ margin:0 0 10px 4px;align-items:center}
+.lg i{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:5px;
+ vertical-align:-1px}
+svg{display:block;width:100%;height:auto;overflow:visible}
+.tip{position:fixed;z-index:40;pointer-events:none;background:var(--text-primary);
+ color:var(--surface-1);font-size:12px;line-height:1.55;padding:8px 11px;border-radius:9px;
+ opacity:0;transition:opacity .12s;max-width:240px;font-variant-numeric:tabular-nums;
+ box-shadow:0 8px 28px rgba(0,0,0,.24)}
+.tip.on{opacity:1}
+.tip b{font-size:13px}
+table{width:100%;border-collapse:collapse;font-size:13px;margin:8px 0;display:block;overflow-x:auto}
+th,td{padding:8px 9px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap;
+ font-variant-numeric:tabular-nums}
+th:first-child,td:first-child{text-align:left}
+thead th{background:var(--bg);font-weight:700;color:var(--text-secondary);font-size:11.5px;
+ border-bottom:2px solid var(--line2)}
+td.u{color:var(--up);font-weight:700}td.d{color:var(--dn);font-weight:700}
+.tg{font:inherit;font-size:12px;font-weight:700;padding:6px 12px;border-radius:8px;
+ border:1px solid var(--line2);background:var(--card);color:var(--text-primary);cursor:pointer}
+.tg:active{transform:translateY(1px)}
+.box{border-radius:13px;padding:14px 15px;margin:14px 0;font-size:14px;line-height:1.75;
+ border:1px solid var(--line);background:var(--bg)}
+.box b{font-weight:800}
+.box.u{background:var(--up-soft);border-color:var(--up)}
+.cmp{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}
+.cmp .c{border:1px solid var(--line);border-radius:13px;padding:13px 14px;background:var(--card)}
+.cmp .n{font-size:12px;font-weight:800;color:var(--text-muted)}
+.cmp .v{font-size:27px;font-weight:800;letter-spacing:-1px;margin-top:2px;
+ font-variant-numeric:tabular-nums}
+.cmp .s{font-size:11.5px;color:var(--text-secondary);margin-top:3px;line-height:1.5}
+.note{font-size:12px;color:var(--text-muted);line-height:1.7;margin-top:9px}
+.step{display:flex;gap:11px;align-items:flex-start;margin:11px 0}
+.step .n{flex:0 0 23px;height:23px;border-radius:50%;background:var(--text-primary);
+ color:var(--surface-1);font-size:12px;font-weight:800;display:flex;align-items:center;
+ justify-content:center;margin-top:2px}
+.step .t{font-size:14px;line-height:1.7}
+@media(max-width:400px){.hero .v{font-size:34px}.cmp{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<h1>얼마 사면 얼마나 오르고,<br>얼마 팔면 얼마나 떨어지나</h1>
+<p class="sub">게이트 거래소 호가창을 그대로 훑어서 계산한 값입니다 · MSQ/USDT · 2026-09-17 실측</p>
+
+<div class="hero">
+  <div class="k">MSQ 현재가</div>
+  <div class="v">109원</div>
+  <div class="d">$0.07591 · 24시간 +0.6% · <b>하루 거래대금 $1,843 (약 265만원)</b></div>
+</div>
+
+<p class="lead"><b>144만원어치만 사도 12% 오르고, 144만원어치만 팔아도 13% 떨어집니다.</b><br>
+살 사람도 팔 사람도 거의 없는 시장이라, 몇 백만원이 가격을 정합니다.</p>
+
+<h2><span class="n">1</span>MSQ — 돈을 넣으면 어디까지 가나</h2>
+<p class="cap">가운데 세로선이 지금 가격입니다. 오른쪽으로 갈수록 오른 것, 왼쪽으로 갈수록 떨어진 것입니다.</p>
+<div class="chart">
+  <div class="lg">
+    <span><i style="background:var(--up)"></i>이만큼 <b>사면</b> 오르는 폭</span>
+    <span><i style="background:var(--dn)"></i>이만큼 <b>팔면</b> 떨어지는 폭</span>
+  </div>
+  <div id="cMSQ"></div>
+</div>
+<button class="tg" data-tbl="tMSQ">숫자로 보기</button>
+<div id="tMSQ" style="display:none"></div>
+
+<div class="box u">
+  <b>1,440만원이 한계선입니다.</b><br>
+  그 이상 사면 호가가 바닥나 <b>4.6배</b>까지 뜁니다. 반대로 그만큼 팔면 <b>84% 폭락</b>합니다.
+  들어가기도 어렵지만 <b>나오기가 더 어렵다</b>는 뜻입니다.
+</div>
+
+<h2><span class="n">2</span>SUT는 어떤가 — 같은 방식으로</h2>
+<p class="cap">같은 거래소, 같은 계산법입니다. 축 눈금도 같게 맞춰서 바로 비교됩니다.</p>
+<div class="chart">
+  <div class="lg">
+    <span><i style="background:var(--up)"></i>사면 오르는 폭</span>
+    <span><i style="background:var(--dn)"></i>팔면 떨어지는 폭</span>
+  </div>
+  <div id="cSUT"></div>
+</div>
+<button class="tg" data-tbl="tSUT">숫자로 보기</button>
+<div id="tSUT" style="display:none"></div>
+
+<h2><span class="n">3</span>1,440만원을 넣으면</h2>
+<div class="cmp">
+  <div class="c"><div class="n">MSQ</div><div class="v" style="color:var(--up)">+361%</div>
+    <div class="s">109원 → 504원<br>4.6배로 뜁니다</div></div>
+  <div class="c"><div class="n">SUT</div><div class="v" style="color:var(--up)">+36%</div>
+    <div class="s">528원 → 720원<br>1.4배</div></div>
+</div>
+<div class="cmp">
+  <div class="c"><div class="n">MSQ — 같은 금액 팔면</div><div class="v" style="color:var(--dn)">−84%</div>
+    <div class="s">109원 → 17원</div></div>
+  <div class="c"><div class="n">SUT — 같은 금액 팔면</div><div class="v" style="color:var(--dn)">−1.1%</div>
+    <div class="s">528원 → 522원</div></div>
+</div>
+<p class="note">SUT는 지금 $0.3626 자리에 두꺼운 매수벽이 있어서 웬만큼 팔아도 −1.1%에서 멈춥니다.
+MSQ는 그 자리에 아무것도 없습니다.</p>
+
+<h2><span class="n">4</span>왜 이런 일이 생기나</h2>
+<p class="cap">거래소 호가창을 가게 진열대라고 생각하면 쉽습니다.</p>
+
+<div class="step"><div class="n">1</div><div class="t">
+  거래소에는 <b>"이 값에 팔겠다"는 물건</b>과 <b>"이 값에 사겠다"는 돈</b>이 줄 서 있습니다.
+  이 줄을 호가창이라고 합니다.</div></div>
+<div class="step"><div class="n">2</div><div class="t">
+  누가 사면 <b>싼 물건부터 차례로 없어집니다.</b> 앞줄이 비면 그 다음 비싼 물건을 사게 되고,
+  그게 곧 "가격이 올랐다"입니다.</div></div>
+<div class="step"><div class="n">3</div><div class="t">
+  그런데 MSQ는 <b>지금 가격 근처에 줄이 거의 없습니다.</b>
+  현재가 ±1% 안에 <b>사겠다는 돈 16만원, 팔겠다는 물건 9만원</b>이 전부입니다.
+  25만원이면 그 줄이 다 사라집니다.</div></div>
+<div class="step"><div class="n">4</div><div class="t">
+  게다가 MSQ 매도 줄의 대부분은 <b>$10~$15</b>에 걸려 있습니다.
+  지금 값의 <b>130~200배</b>예요. 팔 생각이 없는 숫자라, 실제로 시장에 나올 물건은 거의 없습니다.</div></div>
+
+<div class="box">
+  <b>정리하면</b> — MSQ가 오르내리는 건 무슨 소식이 있어서가 아니라,
+  <b>줄이 비어 있어서</b>입니다. 하루 265만원 거래되는 시장에서 한 달 +15%는
+  설명이 필요 없는 수준의 움직임입니다.
+</div>
+
+<p class="note">호가창은 계속 바뀌므로 위 숫자는 2026-09-17 시점 값입니다.
+실제로는 매수·매도가 섞이고 수수료와 미끄러짐이 붙어 더 나쁘게 체결됩니다.<br>
+자료 출처 · Gate.io 공개 API 호가창(500단계) 직접 계산. 투자 권유가 아닙니다.</p>
+
+</div>
+<div class="tip" id="tip"></div>
+
+<script>
+const FX=1440;
+/* [원화라벨, 달러, 사면 %, 사면 체결가, 팔면 %, 팔면 체결가] — 호가창 실측 */
+const MSQ=[
+ ['14만원',   100,   1.5,0.07703,  -0.3,0.07571],
+ ['72만원',   500,   4.3,0.07915,  -6.9,0.07066],
+ ['144만원', 1000,  11.9,0.08495, -13.1,0.06600],
+ ['432만원', 3000,  24.5,0.09450, -13.1,0.06600],
+ ['720만원', 5000,  91.0,0.14500, -17.1,0.06294],
+ ['1,440만원',10000,361.1,0.35000,-84.2,0.01200]];
+const SUT=[
+ ['14만원',   100,   3.3,0.37900,  -0.2,0.36620],
+ ['72만원',   500,   6.3,0.38990,  -1.1,0.36270],
+ ['144만원', 1000,   7.7,0.39490,  -1.1,0.36260],
+ ['432만원', 3000,   9.1,0.40000,  -1.1,0.36260],
+ ['720만원', 5000,  30.9,0.48000,  -1.1,0.36260],
+ ['1,440만원',10000, 36.3,0.50000,  -1.1,0.36260]];
+const won=p=>Math.round(p*FX).toLocaleString();
+const tip=document.getElementById('tip');
+function showTip(e,html){ tip.innerHTML=html; tip.classList.add('on');
+  const r=tip.getBoundingClientRect();
+  let x=e.clientX+14, y=e.clientY-r.height-12;
+  if(x+r.width>innerWidth-8) x=e.clientX-r.width-14;
+  if(y<8) y=e.clientY+18;
+  tip.style.left=x+'px'; tip.style.top=y+'px'; }
+function hideTip(){ tip.classList.remove('on'); }
+
+/* 다이버징 바 — 축은 ±100%로 자르고, 넘는 막대는 끝을 꺾어 실제 값을 직접 표시 */
+function draw(el,data,name,cur){
+  const W=384, RH=34, PT=26, PB=16, LW=60, RW=4;
+  const H=PT+data.length*RH+PB;
+  const plot=W-LW-RW, cx=LW+plot/2, half=plot/2, CAP=100;
+  const x=v=>cx+Math.max(-CAP,Math.min(CAP,v))/CAP*half;
+  let s=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${name} 금액별 가격 변동">`;
+  /* 격자 */
+  [-100,-50,0,50,100].forEach(v=>{
+    const px=x(v);
+    s+=`<line x1="${px}" y1="${PT-6}" x2="${px}" y2="${H-PB+3}" stroke="${v===0?'var(--line2)':'var(--grid)'}" stroke-width="${v===0?1.5:1}"/>`;
+    s+=`<text x="${px}" y="${PT-12}" font-size="9" fill="var(--text-muted)" text-anchor="middle">${v===0?'지금':(v>0?'+':'')+v+'%'}</text>`;
+  });
+  data.forEach((d,i)=>{
+    const y=PT+i*RH+RH/2, bh=14;
+    s+=`<text x="${LW-7}" y="${y+3.5}" font-size="10" fill="var(--text-secondary)" text-anchor="end" font-weight="700">${d[0]}</text>`;
+    /* 팔면 (왼쪽·파랑) / 사면 (오른쪽·빨강) — 2px 간격 유지 */
+    [[d[4],d[5],'dn',-1],[d[2],d[3],'up',1]].forEach(([pc,px_,cls,dir])=>{
+      const ex=x(pc), over=Math.abs(pc)>CAP;
+      const x0=cx+dir*1, x1=ex;
+      const L=Math.abs(x1-x0), sx=Math.min(x0,x1);
+      s+=`<rect class="bar" data-t="${encodeURIComponent(
+            `<b>${d[0]} ${cls==='up'?'사면':'팔면'}</b><br>${name} ${won(cur)}원 → ${won(px_)}원<br>${pc>0?'+':''}${pc}%`)}"
+          x="${sx}" y="${y-bh/2}" width="${Math.max(2,L)}" height="${bh}" rx="4"
+          fill="var(--${cls})" style="cursor:pointer"/>`;
+      if(over){ /* 축을 넘어간 막대 — 끝을 꺾어 잘렸음을 표시 */
+        const tipx=dir>0?sx+L:sx;
+        s+=`<path d="M${tipx-dir*6},${y-bh/2} l${dir*6},${bh/2} l${-dir*6},${bh/2}"
+             fill="var(--surface-1)" stroke="none"/>`;
+      }
+      /* 막대가 길면 라벨을 막대 안에, 짧으면 바깥에 둔다 (겹침 방지) */
+      const inside=L>34;
+      const lx=inside ? (dir>0?sx+L-5:sx+5) : (dir>0?x1+5:x1-5);
+      const anc=inside ? (dir>0?'end':'start') : (dir>0?'start':'end');
+      s+=`<text x="${lx}" y="${y+3.5}" font-size="10" font-weight="800"
+           fill="${inside?'var(--surface-1)':'var(--text-primary)'}"
+           text-anchor="${anc}">${pc>0?'+':''}${pc}%</text>`;
+    });
+  });
+  s+='</svg>';
+  el.innerHTML=s;
+  el.querySelectorAll('.bar').forEach(b=>{
+    const t=decodeURIComponent(b.dataset.t);
+    b.addEventListener('mousemove',e=>showTip(e,t));
+    b.addEventListener('mouseleave',hideTip);
+    b.addEventListener('click',e=>showTip(e,t));
+  });
+}
+function table(el,data,name,cur){
+  el.innerHTML=`<table><thead><tr><th>넣는 돈</th><th>사면 가격</th><th>상승</th>
+    <th>팔면 가격</th><th>하락</th></tr></thead><tbody>
+    ${data.map(d=>`<tr><td>${d[0]}</td><td>${won(d[3])}원</td><td class="u">+${d[2]}%</td>
+      <td>${won(d[5])}원</td><td class="d">${d[4]}%</td></tr>`).join('')}
+    </tbody></table><p class="note">${name} 현재가 ${won(cur)}원 기준</p>`;
+}
+draw(document.getElementById('cMSQ'),MSQ,'MSQ',0.07591);
+draw(document.getElementById('cSUT'),SUT,'SUT',0.36680);
+table(document.getElementById('tMSQ'),MSQ,'MSQ',0.07591);
+table(document.getElementById('tSUT'),SUT,'SUT',0.36680);
+document.querySelectorAll('[data-tbl]').forEach(b=>b.onclick=()=>{
+  const t=document.getElementById(b.dataset.tbl);
+  const on=t.style.display==='none';
+  t.style.display=on?'':'none'; b.textContent=on?'표 접기':'숫자로 보기';
+});
+addEventListener('scroll',hideTip,{passive:true});
+</script>
+</body>
+</html>

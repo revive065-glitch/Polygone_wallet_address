@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>시장 매수 전환 추적</title>
+<style>
+:root{--bg:#fff;--pg:#f5f6f8;--ink:#14171f;--ink2:#3d4352;--ink3:#767d8e;
+--line:#e3e6ec;--line2:#c9cfda;--bl:#1a5fd0;--bl2:#e8f0fd;--rd:#c0392b;--rd2:#fdecea;
+--gn:#1a7f4f;--gn2:#e7f5ee;--am:#a4700a;--am2:#fdf4e0}
+*{box-sizing:border-box}
+body{margin:0;background:var(--pg);color:var(--ink);font-size:15px;line-height:1.7;
+ font-family:"Inter",system-ui,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;-webkit-text-size-adjust:100%}
+.wrap{max-width:720px;margin:0 auto;background:var(--bg);min-height:100vh;
+ padding:calc(18px + env(safe-area-inset-top)) 15px calc(40px + env(safe-area-inset-bottom));
+ padding-left:max(15px,env(safe-area-inset-left));padding-right:max(15px,env(safe-area-inset-right))}
+.hd{display:flex;align-items:baseline;justify-content:space-between;gap:10px;flex-wrap:wrap}
+h1{font-size:20px;margin:0;font-weight:800;letter-spacing:-.4px}
+.tm{font-size:11.5px;color:var(--ink3);font-variant-numeric:tabular-nums}
+h2{font-size:15px;margin:26px 0 9px;font-weight:800;letter-spacing:-.2px;
+ padding-bottom:7px;border-bottom:2px solid var(--line)}
+h2 em{font-style:normal;font-weight:600;font-size:11.5px;color:var(--ink3);margin-left:6px}
+.ban{border-radius:13px;padding:15px 16px;margin:14px 0;border:1px solid var(--line);background:var(--pg)}
+.ban .s{font-size:11px;font-weight:800;letter-spacing:.06em;opacity:.8}
+.ban .t{font-size:18px;font-weight:800;letter-spacing:-.3px;margin:3px 0 2px;line-height:1.35}
+.ban .d{font-size:13px;line-height:1.65}
+.ban.w{background:var(--am2);border-color:#f0dcae;color:#6b4a06}.ban.w .t{color:var(--am)}
+.ban.g{background:var(--gn2);border-color:#bfe3d0;color:#155e3c}.ban.g .t{color:var(--gn)}
+.ban.r{background:var(--rd2);border-color:#f5c9c3;color:#8e2b1f}.ban.r .t{color:var(--rd)}
+.ban.b{background:var(--bl2);border-color:#c4dafa;color:#123f8c}.ban.b .t{color:var(--bl)}
+.kpi{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:13px 0}
+.kpi .c{border:1px solid var(--line);border-radius:12px;padding:12px 13px;background:#fff}
+.kpi .c.wide{grid-column:1/-1}
+.kpi .k{font-size:11px;color:var(--ink3);font-weight:700}
+.kpi .v{font-size:22px;font-weight:800;letter-spacing:-.7px;line-height:1.2;margin-top:2px;
+ font-variant-numeric:tabular-nums}
+.kpi .s{font-size:11px;color:var(--ink3);margin-top:2px;font-variant-numeric:tabular-nums;line-height:1.5}
+.kpi .c.gn{background:var(--gn2);border-color:#bfe3d0}.kpi .c.gn .v{color:var(--gn)}
+.kpi .c.rd{background:var(--rd2);border-color:#f0c2bb}.kpi .c.rd .v{color:var(--rd)}
+.kpi .c.bl{background:var(--bl2);border-color:#c4dafa}.kpi .c.bl .v{color:var(--bl)}
+.kpi .c.am{background:var(--am2);border-color:#f0dcae}.kpi .c.am .v{color:var(--am)}
+.bar{height:26px;border-radius:8px;background:#eceff4;overflow:hidden;position:relative;margin:10px 0 4px}
+.bar>i{display:block;height:100%;background:linear-gradient(90deg,#c0392b,#e0705f);width:0;transition:width .5s}
+.bar>span{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
+ font-size:12px;font-weight:800;color:var(--ink);font-variant-numeric:tabular-nums}
+table{width:100%;border-collapse:collapse;font-size:13px;margin:10px 0;display:block;overflow-x:auto}
+th,td{padding:8px 9px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap;
+ font-variant-numeric:tabular-nums}
+th:first-child,td:first-child{text-align:left}
+thead th{background:var(--pg);font-weight:700;color:var(--ink2);font-size:11.5px;border-bottom:2px solid var(--line2)}
+tr.em td{background:var(--bl2);font-weight:800}
+tr.now td{background:var(--am2)}
+td.gn{color:var(--gn);font-weight:700}td.rd{color:var(--rd);font-weight:700}td.d{color:var(--ink3)}
+.addr{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:10.5px;color:var(--ink3)}
+.box-note{background:var(--am2);border:1px solid #f0dcae;border-radius:12px;padding:13px 14px;
+ margin:12px 0;font-size:13.5px;line-height:1.7;color:#6b4a06}
+.note{font-size:12px;color:var(--ink3);line-height:1.7;margin-top:8px}
+.btns{display:flex;gap:8px;margin:14px 0;flex-wrap:wrap;align-items:center}
+button{font:inherit;font-size:13px;font-weight:700;padding:9px 15px;border-radius:9px;
+ border:1px solid var(--line2);background:#fff;color:var(--ink);cursor:pointer}
+button.p{background:var(--bl);border-color:var(--bl);color:#fff}
+button.on{background:var(--ink);border-color:var(--ink);color:#fff}
+button:active{transform:translateY(1px)}
+.sig{display:flex;gap:11px;align-items:flex-start;padding:12px 13px;border:1px solid var(--line);
+ border-radius:12px;margin:9px 0;background:#fff}
+.sig .dot{width:11px;height:11px;border-radius:50%;flex:0 0 11px;margin-top:6px;background:var(--ink3)}
+.sig.g .dot{background:var(--gn)}.sig.w .dot{background:var(--am)}.sig.r .dot{background:var(--rd)}
+.sig .n{font-size:13.5px;font-weight:800;letter-spacing:-.2px}
+.sig .m{font-size:12.5px;color:var(--ink2);line-height:1.6;margin-top:1px}
+.sig .q{font-size:12px;color:var(--ink3);margin-top:3px;font-variant-numeric:tabular-nums}
+svg{display:block;width:100%;height:auto}
+.lg{display:flex;gap:14px;flex-wrap:wrap;font-size:11.5px;color:var(--ink3);margin:6px 0 0}
+.lg i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:4px;vertical-align:-1px}
+@media(max-width:430px){th,td{padding:8px 7px;font-size:12.5px}.kpi .v{font-size:19px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<div class="hd">
+  <h1>시장 매수 전환 추적</h1>
+  <div class="tm" id="tm">불러오는 중…</div>
+</div>
+<p class="note" style="margin-top:6px">회원 재고가 마르고 <b>SUT를 시장에서 사야 하는 시점</b>이 언제 오는지,
+재고·소비속도·회사 지갑을 온체인으로 계속 재계산합니다.</p>
+
+<div class="ban b" id="ban">
+  <div class="s">판정</div>
+  <div class="t" id="banT">계산 중…</div>
+  <div class="d" id="banD">체인에서 잔고를 읽는 중입니다.</div>
+</div>
+
+<div class="kpi">
+  <div class="c wide bl"><div class="k">예상 전환 시점 — 회원·허브 재고 소진</div>
+    <div class="v" id="k0">—</div><div class="s" id="k0s">—</div></div>
+  <div class="c"><div class="k">주풀 SUT 재고</div><div class="v" id="k1">—</div><div class="s" id="k1s">—</div></div>
+  <div class="c"><div class="k">CC2C 주간 USDT 유입</div><div class="v" id="k2">—</div><div class="s" id="k2s">—</div></div>
+  <div class="c"><div class="k">MPC금고 SUT</div><div class="v" id="k3">—</div><div class="s" id="k3s">—</div></div>
+  <div class="c"><div class="k">SUT 시세</div><div class="v" id="k4">—</div><div class="s" id="k4s">—</div></div>
+</div>
+
+<div class="bar"><i id="pb"></i><span id="pbT">—</span></div>
+<p class="note">09-07 실측 활성재고 <b>6,478,495개</b> 기준 소진율. 회원 376만 + 허브 330만 − 중복 58만.</p>
+
+<div class="btns">
+  <span style="font-size:12px;color:var(--ink3);font-weight:700">소요량 전제</span>
+  <button id="b900">900개 / 1,000 USDT</button>
+  <button id="b1440" class="on">1,440개 / 1,000 USDT</button>
+  <button class="p" id="rf">새로고침</button>
+</div>
+
+<h2>1 · 신호 3개 <em>임계값을 넘으면 시점이 움직입니다</em></h2>
+<div id="sigs"></div>
+
+<h2>2 · 주간 참여 추이 <em>CC2C 수금지갑 유입 · 온체인 실측</em></h2>
+<div id="chart"></div>
+<div class="lg"><span><i style="background:#1a5fd0"></i>USDT 유입</span>
+<span><i style="background:#c9cfda"></i>SUT 유입 (우축)</span>
+<span><i style="background:#c0392b"></i>임계선 300,000 USDT</span></div>
+<table id="wk"></table>
+<p class="note">08-03 주 SUT 280만은 회사가 수금지갑에서 196만을 되돌린 왕복분이 섞인 값입니다.
+참여 추세는 <b>USDT 열</b>로 보는 편이 정확합니다.</p>
+
+<h2>3 · 재고와 소진 시점</h2>
+<table id="proj"></table>
+<p class="note">활성재고 = 09-07 실측 6,478,495 − 이후 CC2C 유입 누계. 허브 30곳은 아래 실측치로 교차검증합니다.</p>
+
+<h2>4 · 회사·풀 지갑 <em>실시간</em></h2>
+<table id="wal"></table>
+
+<h2>5 · 시점을 움직이는 것</h2>
+<table>
+<thead><tr><th>변수</th><th>방향</th></tr></thead>
+<tbody>
+<tr><td style="white-space:normal">소요량 900 → 1,440<br><span class="note" style="margin:0">같은 참여액에 SUT 1.6배</span></td><td class="rd">당김</td></tr>
+<tr><td style="white-space:normal">이관정책으로 신규 참여 회복<br><span class="note" style="margin:0">USDT 유입 30만 회복 시 2~3주</span></td><td class="rd">당김</td></tr>
+<tr><td style="white-space:normal">참여 감소 지속<br><span class="note" style="margin:0">현재 진행 중 — 37.6만 → 23.7만</span></td><td class="gn">미룸</td></tr>
+<tr><td style="white-space:normal">회사가 MPC금고 1,040만을 회원 쪽으로<br><span class="note" style="margin:0">약 +17주</span></td><td class="gn">미룸</td></tr>
+<tr><td style="white-space:normal">수금지갑 1,168만을 푼다<br><span class="note" style="margin:0">약 +18주 추가</span></td><td class="gn">미룸</td></tr>
+<tr><td style="white-space:normal">소요량을 또 내린다<br><span class="note" style="margin:0">1,440 → 720이면 약 2배</span></td><td class="gn">미룸</td></tr>
+</tbody></table>
+
+<div class="box-note">
+<b>주의 — 전환이 곧 가격 상승은 아닙니다.</b><br>
+회원 재고가 마르면 회사가 유일한 공급자가 됩니다. 회사가 수금지갑·MPC금고 물량을
+시장에 내놓으면 매수가 늘어도 가격은 안 오르고 물량만 돕니다.
+<b>4번 표의 MPC금고·수금지갑·매도지갑이 줄어드는지</b>를 같이 봐야 합니다.
+</div>
+
+<h2>6 · 확인된 것과 아닌 것</h2>
+<table>
+<thead><tr><th>내용</th><th>상태</th></tr></thead>
+<tbody>
+<tr><td>허브 30곳 재고 09-07 대비 −8.5%</td><td class="gn">체인 확인</td></tr>
+<tr><td>CC2C 주간 USDT 유입 −37%</td><td class="gn">체인 확인</td></tr>
+<tr><td>주풀 SUT 24,080 → 111,089</td><td class="gn">체인 확인</td></tr>
+<tr><td>수금지갑 1,168만 적체 · 7월 이후 유출 0</td><td class="gn">체인 확인</td></tr>
+<tr><td>회원 807곳 개별 잔고</td><td class="d">09-07 실측 · 이후 추정</td></tr>
+<tr><td>회사가 공급자 역할을 계속한다</td><td class="d">추정 — 매도 이력 소수</td></tr>
+<tr><td>P2P·장외 물량 규모</td><td class="d">온체인 구분 불가</td></tr>
+</tbody></table>
+
+<p class="note" style="margin-top:22px">데이터 · 폴리곤 온체인(공개 RPC) + Gate.io 공개 API.
+기준 스냅샷 2026-09-17. 60초마다 자동 갱신.<br>
+이 문서는 공개 체인 데이터를 정리한 것으로, 투자 판단이나 수익을 보장하지 않습니다.</p>
+
+</div>
+
+<script>
+const SUT='0x98965474ecbec2f532f1f780ee37b0b05f77ca55';
+const USDT='0xc2132d05d31c914a87c6611c10748aeb04b58e8f';
+const RPC=['https://polygon.drpc.org','https://polygon-bor-rpc.publicnode.com',
+ 'https://1rpc.io/matic','https://rpc.ankr.com/polygon'];   /* polygon-rpc.com(401)·llamarpc(응답 없음) 제외 */
+const EK='6R1X469D26ZTGUEMIVP599PPNXDIBBASE6';
+const CC2C='0xaaa4d5dd26eb1a2afe5fd5fb529fc24cee89cc2c';
+
+/* 이름, 주소, 09-17 스냅샷, 방향해석 */
+const WAL=[
+ ['주풀',      '0x092295c92bab5e734c4a60dbc0f0ffdcdfc4e165',  111089,'창구 재고 — 줄면 조달 압력'],
+ ['보조풀',    '0xb6a9b735ca3f0f910ec717e051929418203ed22d',       0,'비어 있음'],
+ ['MPC금고',   '0xf46e16da9cf96c19bfc5c5d550857c7a53ea7bc8',10412783,'회원 쪽=연기 / 매도 쪽=반대'],
+ ['CC2C수금',  '0xaaa4d5dd26eb1a2afe5fd5fb529fc24cee89cc2c',11682462,'적체 중 — 7월 이후 유출 0'],
+ ['매도지갑',  '0x686a2630ab724f07a1a1de7e2590efb621c5a6a6',  186001,'줄면 시장에 파는 중'],
+ ['지급지갑',  '0xe6e7ec8dfbacc0dbfc8e838ff2a49a252ab4ff85',   82260,'재순환 계통 — 사실상 소진'],
+ ['중앙금고',  '0x7cc2f8914b4d77b68355757286f146373f4bf7ad',   12988,'재순환 계통 — 사실상 소진'],
+ ['허브 0d07', '0x0d0707963952f2fba59dd06f2b425ace40b492fe', 1469294,'최대 허브 — 회원 공급원'],
+ ['허브 c8f7', '0xc8f7787d062a91a5367dde72b35eeb5da807102d',  138102,'09-07 대비 −42%'],
+ ['허브 6384', '0x6384529ec08e85160b9701e720f2b4eda1200791',   47988,'']
+];
+
+/* 주간 실측 — 2026-09-17 서버 측정 */
+const HIST=[
+ ['06-29',210661,699363],['07-06',399406,1432619],['07-13',162690,551859],
+ ['07-20',192978,735568],['07-27',101881,538673],['08-03',267203,2800421],
+ ['08-10',291816,1008855],['08-17',353771,1084593],['08-24',306554,1027532],
+ ['08-31',375936,1274239],['09-07',248244,614647],['09-14',101692,312597]
+];
+const BASE_ACT=6478495;      // 09-07 실측 활성재고
+const SNAP_USED=927244;      // 09-07주 + 09-14주(3일) CC2C 유입
+const SNAP_TS=Date.UTC(2026,8,17,9,0,0);
+const HUB30_0907=2150796, HUB30_0917=1967238;
+let SREQ=1440, LIVE=null, CURWK=null;
+
+const n0=v=>Math.round(v).toLocaleString();
+const n1=v=>v.toLocaleString(undefined,{minimumFractionDigits:1,maximumFractionDigits:1});
+const man=v=>n0(v/10000);
+async function rpc(method,params){
+  for(const u of RPC){
+    try{
+      const r=await fetch(u,{method:'POST',headers:{'content-type':'application/json'},
+        body:JSON.stringify({jsonrpc:'2.0',id:1,method,params})});
+      const j=await r.json(); if(j.result!==undefined) return j.result;
+    }catch(e){}
+  }
+  return null;
+}
+async function bal(addr,token,dec){
+  const data='0x70a08231000000000000000000000000'+addr.slice(2);
+  const r=await rpc('eth_call',[{to:token,data},'latest']);
+  if(!r||r==='0x') return null;
+  return Number(BigInt(r))/Math.pow(10,dec||18);
+}
+async function price(){
+  try{
+    const r=await fetch('https://api.gateio.ws/api/v4/spot/tickers?currency_pair=SUT_USDT');
+    const j=await r.json(); return {p:parseFloat(j[0].last),ch:parseFloat(j[0].change_percentage)};
+  }catch(e){ return null; }
+}
+function mondayUTC(d){ const x=new Date(d); const w=(x.getUTCDay()+6)%7;
+  return Date.UTC(x.getUTCFullYear(),x.getUTCMonth(),x.getUTCDate()-w); }
+
+/* 이번 주 CC2C USDT/SUT 유입 — Etherscan */
+async function curWeek(){
+  const now=Date.now(), mon=mondayUTC(now);
+  const latest=await rpc('eth_blockNumber',[]); if(!latest) return null;
+  const lb=Number(BigInt(latest));
+  const sb=Math.max(0,lb-Math.floor((now-mon)/1000/2.15));
+  const grab=async(tok,dec)=>{
+    let sum=0;
+    for(let pg=1;pg<=6;pg++){
+      const u='https://api.etherscan.io/v2/api?chainid=137&module=account&action=tokentx'
+        +'&contractaddress='+tok+'&address='+CC2C+'&startblock='+sb+'&endblock='+lb
+        +'&page='+pg+'&offset=1000&sort=asc&apikey='+EK;
+      let j; try{ j=await (await fetch(u)).json(); }catch(e){ return null; }
+      if(!Array.isArray(j.result)) return pg===1?null:sum;
+      for(const t of j.result){
+        if(t.to.toLowerCase()===CC2C) sum+=Number(BigInt(t.value))/Math.pow(10,dec);
+      }
+      if(j.result.length<1000) break;
+      await new Promise(r=>setTimeout(r,260));
+    }
+    return sum;
+  };
+  const u=await grab(USDT,6); if(u===null) return null;
+  await new Promise(r=>setTimeout(r,260));
+  const s=await grab(SUT,18);
+  const days=Math.max(0.5,(now-mon)/86400000);
+  return {mon,u,s:s===null?0:s,days,uw:u/days*7,sw:(s||0)/days*7};
+}
+
+function projDate(weeks){
+  const d=new Date(Date.now()+weeks*7*86400000);
+  const mon=new Date(mondayUTC(d));
+  return (mon.getUTCMonth()+1)+'월 '+mon.getUTCDate()+'일 주';
+}
+
+function render(){
+  const now=Date.now();
+  /* 활성재고 */
+  let used=SNAP_USED;
+  if(CURWK){ // 09-14주 3일치는 이미 SNAP_USED에 포함 → 그 이후 증분만
+    const extra=Math.max(0,CURWK.s-312597);
+    used+=extra;
+  }
+  const act=Math.max(0,BASE_ACT-used);
+  const pct=100*used/BASE_ACT;
+  document.getElementById('pb').style.width=Math.min(100,pct)+'%';
+  document.getElementById('pbT').textContent='활성재고 소진 '+n1(pct)+'%  ·  남은 '+n0(act)+'개';
+
+  /* 소비속도 */
+  const w907=614647;
+  const curSw=CURWK?CURWK.sw:729393;
+  const curUw=CURWK?CURWK.uw:237281;
+  const adj=SREQ/900;                       // 실측은 900 체제 기준 → 소요량 전제 반영
+  const rates=[
+   ['8월 평균 속도', 1439128*adj,'원래 9/28 예측의 전제'],
+   ['09-07 주 속도', w907*adj,'참여가 꺾인 첫 주'],
+   ['현재 속도',     curSw*adj,'최근 주 환산'],
+   ['참여 30% 회복', curSw*adj*1.3,'이관정책 효과 가정']
+  ];
+  let ph='<thead><tr><th>전제</th><th>시점</th><th>남은 주</th><th>주당 소비</th></tr></thead><tbody>';
+  let mid=null;
+  rates.forEach((r,i)=>{
+    const wks=r[1]>0?act/r[1]:999;
+    if(r[0]==='현재 속도') mid=wks;
+    ph+='<tr'+(r[0]==='현재 속도'?' class="em"':'')+'><td style="white-space:normal">'+r[0]
+      +'<br><span class="note" style="margin:0">'+r[2]+'</span></td><td><b>'+projDate(wks)
+      +'</b></td><td>'+n1(wks)+'주</td><td class="d">'+n0(r[1])+'</td></tr>';
+  });
+  const mw=mid+10412783/(curSw*adj);
+  ph+='<tr><td style="white-space:normal">+ MPC금고 1,040만 투입</td><td><b>'+projDate(mw)
+    +'</b></td><td>'+n1(mw)+'주</td><td class="d">—</td></tr>';
+  ph+='</tbody>';
+  document.getElementById('proj').innerHTML=ph;
+
+  /* KPI */
+  document.getElementById('k0').textContent=projDate(mid);
+  document.getElementById('k0s').textContent='남은 '+n1(mid)+'주 · 재고 '+n0(act)+'개 ÷ 주당 '+n0(curSw*adj);
+
+  const pool=LIVE&&LIVE['주풀']!=null?LIVE['주풀']:111089;
+  const poolD=100*(pool/111089-1);
+  const k1=document.getElementById('k1'); k1.textContent=n0(pool);
+  k1.parentElement.className='c '+(pool<55000?'rd':pool<95000?'am':'');
+  document.getElementById('k1s').textContent='09-17 대비 '+(poolD>=0?'+':'')+n1(poolD)+'% · 09-07 24,080';
+
+  const k2=document.getElementById('k2'); k2.textContent=n0(curUw);
+  k2.parentElement.className='c '+(curUw>=300000?'rd':curUw>=250000?'am':'gn');
+  document.getElementById('k2s').textContent=(CURWK?('이번 주 '+n1(CURWK.days)+'일치 환산 · 실측 '+n0(CURWK.u)):'스냅샷')
+    +' · 임계 300,000';
+
+  const mpc=LIVE&&LIVE['MPC금고']!=null?LIVE['MPC금고']:10412783;
+  document.getElementById('k3').textContent=man(mpc)+'만';
+  document.getElementById('k3s').textContent='09-17 대비 '+(mpc-10412783>=0?'+':'')+n0(mpc-10412783)
+    +' · 필요량의 '+n0(100*mpc/(curSw*adj*14))+'% (14주분)';
+
+  if(LIVE&&LIVE.px){
+    document.getElementById('k4').textContent='$'+LIVE.px.p.toFixed(4);
+    document.getElementById('k4s').textContent=n0(LIVE.px.p*1440)+'원 · 24h '
+      +(LIVE.px.ch>=0?'+':'')+n1(LIVE.px.ch)+'%';
+  }
+
+  /* 배너 */
+  const ban=document.getElementById('ban');
+  let cls,t,d;
+  if(mid<=2){ cls='r'; t='전환 진행 중 — 남은 '+n1(mid)+'주';
+    d='회원·허브 재고가 사실상 소진됐습니다. 지금부터 필요한 SUT는 시장에서 나와야 합니다.'; }
+  else if(mid<=5){ cls='w'; t=projDate(mid)+' 전환 예상 — 남은 '+n1(mid)+'주';
+    d='재고가 한 달 남짓입니다. 참여가 회복되면 더 당겨집니다. 주풀 재고와 CC2C 유입을 주 단위로 보세요.'; }
+  else if(mid<=9){ cls='b'; t=projDate(mid)+' 전환 예상 — 남은 '+n1(mid)+'주';
+    d='참여 감소로 시점이 뒤로 밀린 상태입니다. CC2C 주간 USDT 유입이 30만을 넘으면 다시 당겨집니다.'; }
+  else { cls='g'; t='당분간 여유 — 남은 '+n1(mid)+'주';
+    d='현재 소비 속도로는 재고가 두 달 이상 버팁니다. 참여 회복 여부가 관건입니다.'; }
+  ban.className='ban '+cls;
+  document.getElementById('banT').textContent=t;
+  document.getElementById('banD').textContent=d+' (소요량 '+n0(SREQ)+'개 전제)';
+
+  /* 신호 */
+  const sg=[];
+  sg.push([curUw>=300000?'r':curUw>=250000?'w':'g','CC2C 주간 USDT 유입',
+    curUw>=300000?'30만을 넘었습니다 — 참여가 회복 중이고 전환이 당겨집니다.'
+    :curUw>=250000?'25만대입니다. 30만을 넘으면 전환이 2~3주 당겨집니다.'
+    :'30만 임계 아래입니다. 참여 감소가 시점을 미루고 있습니다.',
+    '현재 '+n0(curUw)+' / 임계 300,000 · 8월 평균 358,000']);
+  sg.push([pool<55000?'r':pool<95000?'w':'g','주풀 SUT 재고',
+    pool<55000?'창구가 절반 아래로 얇아졌습니다 — 조달 압력이 실제로 붙었습니다.'
+    :pool<95000?'재고가 줄고 있습니다. 매수가 늘고 있다는 첫 신호입니다.'
+    :'창구가 09-07의 4.6배로 두꺼워져 있습니다. 당장은 완충이 있습니다.',
+    '현재 '+n0(pool)+'개 · 09-17 111,089 · 09-07 24,080']);
+  const sell=LIVE&&LIVE['매도지갑']!=null?LIVE['매도지갑']:186001;
+  sg.push([mpc<10000000?'r':sell<150000?'w':'g','MPC금고 · 매도지갑',
+    mpc<10000000?'MPC금고가 줄었습니다. 어디로 갔는지(회원 vs 매도) 확인이 필요합니다.'
+    :sell<150000?'매도지갑 잔고가 줄었습니다 — 시장에 파는 중일 수 있습니다.'
+    :'금고·매도지갑 모두 09-17과 같습니다. 회사는 아직 움직이지 않았습니다.',
+    'MPC금고 '+n0(mpc)+' · 매도지갑 '+n0(sell)]);
+  document.getElementById('sigs').innerHTML=sg.map(s=>
+    '<div class="sig '+s[0]+'"><div class="dot"></div><div><div class="n">'+s[1]
+    +'</div><div class="m">'+s[2]+'</div><div class="q">'+s[3]+'</div></div></div>').join('');
+
+  /* 주간 표 + 차트 */
+  const rows=HIST.slice();
+  if(CURWK){
+    const lbl=String(new Date(CURWK.mon).getUTCMonth()+1).padStart(2,'0')+'-'
+      +String(new Date(CURWK.mon).getUTCDate()).padStart(2,'0');
+    const i=rows.findIndex(r=>r[0]===lbl);
+    if(i>=0) rows[i]=[lbl,CURWK.u,CURWK.s,true]; else rows.push([lbl,CURWK.u,CURWK.s,true]);
+  }
+  let th='<thead><tr><th>주 (월)</th><th>USDT 유입</th><th>전주대비</th><th>SUT 유입</th></tr></thead><tbody>';
+  rows.forEach((r,i)=>{
+    const pv=i>0?rows[i-1][1]:0;
+    const ch=pv>0?100*(r[1]/pv-1):null;
+    th+='<tr'+(r[3]?' class="now"':'')+'><td>'+r[0]+(r[3]?' <span class="note">진행중</span>':'')+'</td><td>'+n0(r[1])+'</td><td class="'
+      +(ch===null?'d':ch>=0?'gn':'rd')+'">'+(ch===null?'—':(ch>=0?'+':'')+n1(ch)+'%')+'</td><td>'+n0(r[2])+'</td></tr>';
+  });
+  document.getElementById('wk').innerHTML=th+'</tbody>';
+
+  const W=700,H=200,PL=6,PR=6,PB=26,PT=10;
+  const maxU=Math.max(...rows.map(r=>r[1]),380000);
+  const maxS=Math.max(...rows.map(r=>r[2]));
+  const bw=(W-PL-PR)/rows.length;
+  let sv='<svg viewBox="0 0 '+W+' '+H+'" preserveAspectRatio="none" style="height:200px">';
+  const y=v=>PT+(H-PT-PB)*(1-v/maxU);
+  const ys=v=>PT+(H-PT-PB)*(1-v/maxS);
+  sv+='<line x1="0" y1="'+y(300000)+'" x2="'+W+'" y2="'+y(300000)+'" stroke="#c0392b" stroke-width="1.5" stroke-dasharray="5 4"/>';
+  let poly='';
+  rows.forEach((r,i)=>{
+    const x=PL+i*bw;
+    const h=(H-PT-PB)-(y(r[1])-PT);
+    sv+='<rect x="'+(x+bw*0.17)+'" y="'+y(r[1])+'" width="'+(bw*0.66)+'" height="'+Math.max(1,h)
+      +'" rx="3" fill="'+(r[3]?'#8fb4ee':'#1a5fd0')+'"/>';
+    poly+=(x+bw/2)+','+ys(r[2])+' ';
+    sv+='<text x="'+(x+bw/2)+'" y="'+(H-9)+'" font-size="10.5" fill="#767d8e" text-anchor="middle">'+r[0]+'</text>';
+  });
+  sv+='<polyline points="'+poly+'" fill="none" stroke="#c9cfda" stroke-width="2"/>';
+  sv+='</svg>';
+  document.getElementById('chart').innerHTML=sv;
+
+  /* 지갑 표 */
+  let wh='<thead><tr><th>지갑</th><th>SUT 잔고</th><th>09-17 대비</th></tr></thead><tbody>';
+  WAL.forEach(w=>{
+    const v=LIVE&&LIVE[w[0]]!=null?LIVE[w[0]]:null;
+    const d=v==null?null:v-w[2];
+    wh+='<tr><td style="white-space:normal">'+w[0]+' <span class="addr">'+w[1].slice(0,8)+'…</span>'
+      +(w[3]?'<br><span class="note" style="margin:0">'+w[3]+'</span>':'')+'</td><td>'
+      +(v==null?'—':n0(v))+'</td><td class="'+(d==null?'d':Math.abs(d)<1?'d':d>0?'gn':'rd')+'">'
+      +(d==null?'—':Math.abs(d)<1?'변동 없음':(d>0?'+':'')+n0(d))+'</td></tr>';
+  });
+  document.getElementById('wal').innerHTML=wh+'</tbody>';
+
+  document.getElementById('tm').textContent='갱신 '+new Date().toLocaleString('ko-KR',{hour12:false});
+}
+
+async function load(){
+  document.getElementById('tm').textContent='불러오는 중…';
+  const out={};
+  const bs=await Promise.all(WAL.map(w=>bal(w[1],SUT,18)));
+  WAL.forEach((w,i)=>out[w[0]]=bs[i]);
+  out.px=await price();
+  LIVE=out;
+  render();
+  try{ const c=await curWeek(); if(c&&c.u>0){ CURWK=c; render(); } }catch(e){}
+}
+document.getElementById('rf').onclick=load;
+document.getElementById('b900').onclick=()=>{SREQ=900;
+  document.getElementById('b900').className='on';document.getElementById('b1440').className='';render();};
+document.getElementById('b1440').onclick=()=>{SREQ=1440;
+  document.getElementById('b1440').className='on';document.getElementById('b900').className='';render();};
+render(); load();
+setInterval(load,60000);
+</script>
+</body>
+</html>

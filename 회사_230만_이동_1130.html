@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#161826">
+<title>11월 30일 참여금 230만 달러는 어디로 갔나</title>
+<meta name="description" content="2026년 11월 30일 슈세 참여 지갑(CC2C)에서 나간 230만 USDT의 이동 경로, 지금 남아 있는 위치, 두 갈래 해석과 판단 신호.">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+<style>
+:root{
+ --bg:#161826; --panel:#1c1e2c; --panel2:#232532; --line:#292b31; --line2:#3f424d;
+ --tx:#e9e9ed; --tx2:#b2b6ca; --tx3:#75798c;
+ --ac:#9184d9; --hi:#c9a227; --s1:#3987e5; --s2:#d95926; --s3:#199e70;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font-size:15px;line-height:1.72;
+ font-family:"Inter",system-ui,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;-webkit-text-size-adjust:100%}
+.wrap{max-width:760px;margin:0 auto;padding:26px 16px 90px;
+ padding-left:max(16px,env(safe-area-inset-left));padding-right:max(16px,env(safe-area-inset-right))}
+h1{font-size:25px;line-height:1.32;letter-spacing:-.6px;margin:0 0 8px;font-weight:800}
+h2{font-size:18.5px;letter-spacing:-.3px;margin:46px 0 12px;font-weight:700;padding-top:20px;border-top:1px solid var(--line)}
+h2 .no{color:var(--ac);font-weight:800;margin-right:8px}
+p{margin:11px 0}
+.lede{color:var(--tx2);font-size:14px;margin:0 0 22px}
+em{font-style:normal;color:var(--tx3)}
+a{color:var(--ac)}
+code{font-size:12px;color:var(--tx2);background:#22243a;padding:1px 5px;border-radius:4px;word-break:break-all}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:17px 16px;margin:16px 0}
+.card.hi{border-color:#5c5030;background:linear-gradient(180deg,rgba(201,162,39,.09),rgba(201,162,39,.02))}
+.card.warn{border-color:#7a3c1e;background:linear-gradient(180deg,rgba(217,89,38,.10),rgba(217,89,38,.02))}
+.kh{font-size:12px;color:var(--tx3);margin-bottom:5px}
+.easy{display:grid;grid-template-columns:1fr;gap:11px;margin:18px 0}
+@media(min-width:640px){.easy{grid-template-columns:repeat(3,1fr)}}
+.easy .e{background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:15px 14px}
+.easy .e .t{font-size:12px;color:var(--tx3);margin-bottom:7px}
+.easy .e h4{margin:0 0 6px;font-size:16px;font-weight:800}
+.easy .e p{margin:0;font-size:13.5px;color:var(--tx2);line-height:1.7}
+.easy .e.a{border-color:#7a3c1e} .easy .e.a h4{color:var(--s2)}
+.easy .e.b{border-color:#1d6b50} .easy .e.b h4{color:#2bb984}
+.easy .e.c{border-color:#5c5030} .easy .e.c h4{color:var(--hi)}
+svg text{font-family:inherit}
+table{width:100%;border-collapse:collapse;font-size:13.5px;margin:12px 0}
+th,td{text-align:left;padding:9px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--tx3);font-weight:600;font-size:12px}
+td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap;font-weight:700}
+.tag{display:inline-block;font-size:11px;font-weight:700;padding:1px 8px;border-radius:20px;border:1px solid var(--line2);color:var(--tx3);margin-left:6px}
+.tag.live{color:#2bb984;border-color:#1d6b50}
+.tag.est{color:var(--hi);border-color:#5c5030}
+.step{border-left:2px solid var(--line2);margin:18px 0 18px 9px;padding-left:20px}
+.step>.s{position:relative;padding-bottom:18px}
+.step>.s:last-child{padding-bottom:0}
+.step>.s::before{content:"";position:absolute;left:-27px;top:7px;width:12px;height:12px;border-radius:50%;background:var(--ac)}
+.step .tm{font-size:12px;color:var(--tx3)}
+.step h4{margin:0 0 3px;font-size:14.5px;font-weight:700}
+.step p{margin:3px 0;font-size:13.5px;color:var(--tx2)}
+.duo{display:grid;grid-template-columns:1fr;gap:12px;margin:16px 0}
+@media(min-width:660px){.duo{grid-template-columns:1fr 1fr}}
+.duo .p{background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:15px 14px}
+.duo .p h4{margin:0 0 6px;font-size:16px}
+.duo .p ul{margin:6px 0 0;padding-left:18px;font-size:13.5px;color:var(--tx2)}
+.duo .p.l{border-color:#2b5a8f} .duo .p.l h4{color:var(--s1)}
+.duo .p.m{border-color:#7a3c1e} .duo .p.m h4{color:var(--s2)}
+.addr td:first-child{white-space:nowrap}
+.foot{margin-top:40px;font-size:12.5px;color:var(--tx3);border-top:1px solid var(--line);padding-top:16px}
+#upd{font-size:12px;color:var(--tx3)}
+html{scroll-behavior:smooth}
+h2{scroll-margin-top:56px}
+.jump{position:sticky;top:0;z-index:5;background:rgba(22,24,38,.94);backdrop-filter:blur(6px);margin:0 -16px;padding:8px 16px;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;border-bottom:1px solid var(--line)}
+.jump::-webkit-scrollbar{display:none}
+.jump a{flex:0 0 auto;font-size:12.5px;font-weight:600;color:var(--tx2);text-decoration:none;border:1px solid var(--line2);border-radius:20px;padding:4px 11px}
+.jump a.on{background:var(--ac);border-color:var(--ac);color:#12101c}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<h1>11월 30일, 회원 참여금 230만 달러는 어디로 갔나</h1>
+<p class="lede">폴리곤 블록체인 기록만으로 따라간 결과입니다. 숫자와 거래는 누구나 폴리곤스캔에서 다시 확인할 수 있고, <b>해석은 추정</b>입니다. 기준: 2026-11-30 18시(KST). 아래 "지금 잔액"은 페이지를 열 때마다 블록체인에서 새로 읽어 옵니다.</p>
+
+<nav class="jump" id="jump"><a href="#s1">돈이 간 길</a><a href="#s2">지금 잔액</a><a href="#s3">시간순</a><a href="#s4">1주 전 패턴</a><a href="#s5">같은 쪽 근거</a><a href="#s6">해석</a><a href="#s7">평소 출금</a><a href="#s8">지갑 주소</a><a href="#s9">이전 기록</a></nav>
+<div class="easy">
+ <div class="e a"><div class="t">무슨 일이</div><h4>슈세 참여 지갑에서 230만 출금</h4><p>슈세 참여 지갑(CC2C)에서 15:44에 230만 USDT가 회사 운영지갑으로 나갔습니다. 이달 다른 출금보다 몇 배에서 수십 배 큰 금액입니다.</p></div>
+ <div class="e b"><div class="t">어디로</div><h4>거래소 두 곳과 금고</h4><p>Gate 거래소 계좌에 100만, 그중 50만은 다시 Bitget 거래소 계좌로, 새 Safe 금고에 5만. 약 125만은 아직 운영지갑에 있습니다.</p></div>
+ <div class="e c"><div class="t">무엇을 뜻하나</div><h4>상장 준비 또는 자금 이동</h4><p>거래소 안에서 쓰인 내역은 밖에서 보이지 않습니다. 상장 공지가 나오는지, 남은 돈이 어디로 가는지로 판단해야 합니다.</p></div>
+</div>
+
+<h2 id="s1"><span class="no">1</span>돈이 간 길</h2>
+<div class="card" style="padding:12px 8px">
+<svg viewBox="0 0 680 400" width="100%" role="img" aria-label="CC2C에서 운영지갑 A를 거쳐 네 곳으로 나뉜 흐름">
+ <defs><marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M2 1L8 5L2 9" fill="none" stroke="#75798c" stroke-width="1.5"/></marker></defs>
+ <rect x="200" y="20" width="280" height="56" rx="10" fill="#232532" stroke="#3f424d"/>
+ <text x="340" y="43" text-anchor="middle" fill="#e9e9ed" font-size="14" font-weight="700">슈세 참여 지갑 (CC2C)</text>
+ <text x="340" y="63" text-anchor="middle" fill="#b2b6ca" font-size="12">15:44 · 230만 출금</text>
+ <line x1="340" y1="76" x2="340" y2="118" stroke="#75798c" marker-end="url(#ar)"/>
+ <rect x="200" y="122" width="280" height="56" rx="10" fill="#13362b" stroke="#199e70"/>
+ <text x="340" y="145" text-anchor="middle" fill="#e9e9ed" font-size="14" font-weight="700">회사 운영지갑 A</text>
+ <text x="340" y="165" text-anchor="middle" fill="#9fe1cb" font-size="12">230만을 받아 나눔</text>
+ <path d="M340 178V206M105 206H418" fill="none" stroke="#75798c"/>
+ <line x1="105" y1="206" x2="105" y2="246" stroke="#75798c" marker-end="url(#ar)"/>
+ <line x1="262" y1="206" x2="262" y2="246" stroke="#75798c" marker-end="url(#ar)"/>
+ <line x1="418" y1="206" x2="418" y2="246" stroke="#75798c" marker-end="url(#ar)"/>
+ <g font-size="12" text-anchor="middle">
+  <rect x="40" y="250" width="130" height="88" rx="10" fill="#13362b" stroke="#199e70"/>
+  <text x="105" y="272" fill="#9fe1cb">운영지갑 A에 남음</text>
+  <text x="105" y="298" fill="#e9e9ed" font-size="16" font-weight="800">약 125만</text>
+  <text x="105" y="322" fill="#9fe1cb">가장 주목</text>
+  <rect x="197" y="250" width="130" height="88" rx="10" fill="#13362b" stroke="#199e70"/>
+  <text x="262" y="272" fill="#9fe1cb">Safe 금고②</text>
+  <text x="262" y="298" fill="#e9e9ed" font-size="16" font-weight="800">5만</text>
+  <text x="262" y="322" fill="#9fe1cb">4명 중 3명 승인</text>
+  <rect x="353" y="250" width="130" height="88" rx="10" fill="#3a2f10" stroke="#c9a227"/>
+  <text x="418" y="272" fill="#fac775">Gate 거래소 계좌</text>
+  <text x="418" y="298" fill="#e9e9ed" font-size="16" font-weight="800">약 50만</text>
+  <text x="418" y="322" fill="#fac775">100만 중 남은 돈</text>
+  <line x1="483" y1="294" x2="506" y2="294" stroke="#c9a227" marker-end="url(#ar)"/>
+  <rect x="510" y="250" width="130" height="88" rx="10" fill="#3a2f10" stroke="#c9a227"/>
+  <text x="575" y="272" fill="#fac775">Bitget 거래소 계좌</text>
+  <text x="575" y="298" fill="#e9e9ed" font-size="16" font-weight="800">약 50만</text>
+  <text x="575" y="322" fill="#fac775">Gate에서 넘어옴</text>
+ </g>
+ <rect x="120" y="364" width="12" height="12" rx="3" fill="#13362b" stroke="#199e70"/>
+ <text x="140" y="374" fill="#b2b6ca" font-size="12">회사 지갑 · 블록체인에서 보임</text>
+ <rect x="380" y="364" width="12" height="12" rx="3" fill="#3a2f10" stroke="#c9a227"/>
+ <text x="400" y="374" fill="#b2b6ca" font-size="12">거래소 안 · 밖에서 안 보임</text>
+</svg>
+</div>
+<p>125만 + 5만 + 50만 + 50만 = 230만입니다. 거래소 두 칸의 금액은 들어간 돈과 나간 돈으로 <b>계산한 값</b>이고, 그 뒤 거래소 안에서 무엇을 샀거나 팔았다면 실제 잔고는 다를 수 있습니다.</p>
+
+<h2 id="s2"><span class="no">2</span>지금 어디에 얼마가 있나</h2>
+<p id="upd">블록체인에서 읽는 중…</p>
+<table>
+ <thead><tr><th>위치</th><th style="text-align:right">USDT</th></tr></thead>
+ <tbody>
+  <tr><td>회사 운영지갑 A <span class="tag live">실시간</span></td><td class="n" data-bal="0xd5ff3c616bf81242fc962ea73eacb8c65b8e2fae">…</td></tr>
+  <tr><td>회사 Safe 금고② (4명 중 3명 승인) <span class="tag live">실시간</span></td><td class="n" data-bal="0xb204bed002fcc13a991c8801a410616470fcea58">…</td></tr>
+  <tr><td>Gate 거래소 계좌 <span class="tag est">계산값</span></td><td class="n">약 500,110</td></tr>
+  <tr><td>Bitget 거래소 계좌 <span class="tag est">계산값</span></td><td class="n">약 500,010</td></tr>
+  <tr><td colspan="2" style="color:var(--tx3);font-size:12px;padding-top:16px">참고 — 함께 보는 지갑</td></tr>
+  <tr><td>슈세 참여 지갑 (CC2C) <span class="tag live">실시간</span></td><td class="n" data-bal="0xaaa4d5dd26eb1a2afe5fd5fb529fc24cee89cc2c">…</td></tr>
+  <tr><td>회사 Safe 금고① (1명이 꺼낼 수 있음, 11/23 40만) <span class="tag live">실시간</span></td><td class="n" data-bal="0xe141d4acdeb79439285502a1c0c3468083e5ec3d">…</td></tr>
+ </tbody>
+</table>
+
+<h2 id="s3"><span class="no">3</span>시간순 기록 (11월 30일)</h2>
+<div class="step">
+ <div class="s"><div class="tm">15:44</div><h4>슈세 참여 지갑 → 운영지갑 A, 230만</h4><p><a href="https://polygonscan.com/tx/0x5d74277506a07ce71c3efdf620e96cdcad67243a199c80ddb540828fe49f07c6" target="_blank" rel="noopener">거래 보기</a></p></div>
+ <div class="s"><div class="tm">15:56</div><h4>운영지갑 A → Gate 입금주소, 50만 × 2번</h4><p>입금주소는 오늘 처음 생긴 주소입니다. 이후 16:01에 10, 16:20에 100을 더 보냈습니다. <a href="https://polygonscan.com/tx/0x9c0b76d14519ee1f7fb27714d966e2527dc252b229ecf8f6269bc80124ac3132" target="_blank" rel="noopener">첫 번째</a> · <a href="https://polygonscan.com/tx/0x61ebf78ee21a4a9f7f2df467a563265a4207d0003f34e7543f0d2e274fce45a8" target="_blank" rel="noopener">두 번째</a></p></div>
+ <div class="s"><div class="tm">16:08</div><h4>운영지갑 A → Bitget 입금주소, 10 (시험 송금)</h4><p>6분 뒤 Bitget 거래소 금고로 옮겨졌습니다. 거래소 입금주소의 전형적인 모습입니다. <a href="https://polygonscan.com/tx/0x1f01b20b0374435578514416df97a84f7271ced988004543cad6145b7fd40623" target="_blank" rel="noopener">거래 보기</a></p></div>
+ <div class="s"><div class="tm">16:51</div><h4>Gate 거래소 → 같은 Bitget 입금주소, 499,999.95</h4><p>시험 송금 40분 뒤, Gate에서 출금된 돈이 바로 그 주소로 들어갔습니다. <a href="https://polygonscan.com/tx/0xa305fed0bd9385cbaa1173a5dc03f56e898b64b67c4ea14bedac308e8adf92b5" target="_blank" rel="noopener">거래 보기</a></p></div>
+ <div class="s"><div class="tm">17:13</div><h4>운영지갑 A → 새 Safe 금고②, 5만</h4><p>Safe는 여러 사람이 승인해야 돈을 꺼낼 수 있는 금고 지갑입니다. 이 금고는 4명 중 3명이 승인해야 합니다. <a href="https://polygonscan.com/tx/0x38ede09fc92d19f838d730fef64e253a4ab000618478f1f706085117a4e0a677" target="_blank" rel="noopener">거래 보기</a></p></div>
+ <div class="s"><div class="tm">17:35</div><h4>Gate 입금주소 → Gate 거래소 금고, 1,000,110</h4><p>거래소가 입금된 돈을 자기 금고로 모은 것입니다. 이로써 이 주소가 Gate 입금주소라는 점이 확인됐습니다. <a href="https://polygonscan.com/tx/0xc420f258e7e4b548ed652e3d23cad9ab8d84c33dc72c856b1d25bb57edfd3703" target="_blank" rel="noopener">거래 보기</a></p></div>
+</div>
+
+<h2 id="s4"><span class="no">4</span>1주일 전에도 같은 모양이 있었습니다</h2>
+<p>11월 23일, 슈세 참여 지갑에서 <b>40만</b>이 회사 운영지갑 B로 나갔고, 1시간 만에 Safe 금고①로 옮겨졌습니다. 운영지갑 A와 B는 <b>2월 2일 같은 지갑에게서 1분 차이로 가스비를 받았고</b>, 같은 날 회사 SUT 분배허브에게서 SUT도 받았습니다. 그래서 회사가 함께 만든 지갑으로 봅니다.</p>
+<div class="card warn"><div class="kh">눈여겨볼 점</div>Safe 금고①은 <b>한 사람이 혼자 서명해서 꺼낼 수 있는 구조</b>입니다. 40만이 그대로 있습니다. <a href="https://polygonscan.com/tx/0xba7bb143b8a3ae9f21501f8a09257399d8123ec4c967cfa6f647bc80df4ffe28" target="_blank" rel="noopener">금고 → 운영지갑 B</a> · <a href="https://polygonscan.com/tx/0xcfcd33ba6dd0cebc28780e26342236ce338a61f5072cc7c6a187af5ce4e7e684" target="_blank" rel="noopener">운영지갑 B → Safe 금고①</a></div>
+
+<h2 id="s5"><span class="no">5</span>Gate와 Bitget 계좌를 왜 같은 쪽이 움직였다고 보나</h2>
+<p>회사 운영지갑이 <b>오늘 처음 생긴 Bitget 입금주소</b>로 10을 먼저 보냈습니다. 남의 입금주소는 주인이 알려주지 않으면 알 수 없습니다. 40분 뒤 Gate에서 정확히 50만(수수료 0.05 제외)이 같은 주소로 들어왔고, 회사는 1시간 전에 Gate 계좌로 50만씩 두 번 넣었습니다.</p>
+<div class="card"><div class="kh">한계</div>거래소 출금은 모든 고객의 돈이 섞인 거래소 금고에서 나가기 때문에, Gate의 <b>어느 계정이</b> 출금했는지는 블록체인에 남지 않습니다. 그래서 확실히 말할 수 있는 것은 "회사가 통제하는 Gate 잔고에서 나갔을 가능성이 매우 높다"까지입니다. Bitget 계좌가 <b>회사 자신의 것</b>인지, 회사가 돈을 보낸 <b>거래 상대</b>(마켓메이커·장외 업체 등)의 것인지는 구분할 수 없습니다.</div>
+
+<h2 id="s6"><span class="no">6</span>두 갈래 해석과 판단 신호</h2>
+<div class="duo">
+ <div class="p l"><h4>1. 상장 준비</h4>MPC 상장을 위해 거래소에 예치금이나 시세 받침용 자금(마켓메이킹)을 넣었을 가능성.<ul><li>Gate·Bitget에 <b>MPC 상장 공지</b>가 나옴</li><li>상장 직후 호가창에 주문이 두껍게 깔림</li><li>거래소 돈이 나중에 회사 지갑으로 돌아옴</li></ul></div>
+ <div class="p m"><h4>2. 자금 이동</h4>상장과 상관없이 거래소를 거쳐 누군가에게 지급하거나 다른 코인·현금으로 바꿨을 가능성.<ul><li>1~2주가 지나도 상장 공지가 없음</li><li>거래소에서 다른 코인·다른 체인으로 출금</li><li><b>운영지갑 A의 남은 125만도 같은 길로</b> 거래소에 들어감</li></ul></div>
+</div>
+<p><em>Bitget에는 SUT가 상장돼 있지 않아 Bitget으로 간 돈은 SUT 매수용이 아닙니다. Gate에 남은 돈의 용도는 아직 판단할 수 없습니다.</em></p>
+
+<h2 id="s7"><span class="no">7</span>참고: 슈세 참여 지갑의 평소 출금</h2>
+<p>슈세 참여 지갑는 원래 출금이 없는 지갑이 아닙니다. 11월 한 달(30일 18시까지) 기록은 다음과 같습니다.</p>
+<table>
+ <tbody>
+  <tr><td>회원 참여금 유입</td><td class="n">688.7만 (5,933건)</td></tr>
+  <tr><td>회원 정산 지급창구로 (거의 매일 1만~22만)</td><td class="n">166.1만</td></tr>
+  <tr><td>MPC 금고로 (주 1회 5만)</td><td class="n">15만</td></tr>
+  <tr><td>회사 운영지갑 B로 (11/23)</td><td class="n">40만</td></tr>
+  <tr><td>회사 운영지갑 A로 (11/30)</td><td class="n" style="color:var(--s2)">230만</td></tr>
+  <tr><td>기타 1건 (11/9)</td><td class="n">5만</td></tr>
+ </tbody>
+</table>
+
+<h2 id="s8"><span class="no">8</span>지갑 주소와 별명</h2>
+<table class="addr">
+ <tbody>
+  <tr><td>슈세 참여 지갑 (CC2C)</td><td><a href="https://polygonscan.com/address/0xaaa4d5dd26eb1a2afe5fd5fb529fc24cee89cc2c" target="_blank" rel="noopener"><code>0xaaa4d5dd26eb1a2afe5fd5fb529fc24cee89cc2c</code></a></td></tr>
+  <tr><td>회사 운영지갑 A</td><td><a href="https://polygonscan.com/address/0xd5ff3c616bf81242fc962ea73eacb8c65b8e2fae" target="_blank" rel="noopener"><code>0xd5ff3c616bf81242fc962ea73eacb8c65b8e2fae</code></a></td></tr>
+  <tr><td>회사 운영지갑 B</td><td><a href="https://polygonscan.com/address/0x2c0d0692180c6c07b9d0072af742a13a744e1bb1" target="_blank" rel="noopener"><code>0x2c0d0692180c6c07b9d0072af742a13a744e1bb1</code></a></td></tr>
+  <tr><td>운영지갑 만드는 지갑 (가스비 공급)</td><td><a href="https://polygonscan.com/address/0xb2e2f25f6ce26b5c36159165a75ebffe1cfa557c" target="_blank" rel="noopener"><code>0xb2e2f25f6ce26b5c36159165a75ebffe1cfa557c</code></a></td></tr>
+  <tr><td>회사 Safe 금고① (1명 서명)</td><td><a href="https://polygonscan.com/address/0xe141d4acdeb79439285502a1c0c3468083e5ec3d" target="_blank" rel="noopener"><code>0xe141d4acdeb79439285502a1c0c3468083e5ec3d</code></a></td></tr>
+  <tr><td>회사 Safe 금고② (4명 중 3명)</td><td><a href="https://polygonscan.com/address/0xb204bed002fcc13a991c8801a410616470fcea58" target="_blank" rel="noopener"><code>0xb204bed002fcc13a991c8801a410616470fcea58</code></a></td></tr>
+  <tr><td>회원 정산 지급창구</td><td><a href="https://polygonscan.com/address/0xe6e7ec8dfbacc0dbfc8e838ff2a49a252ab4ff85" target="_blank" rel="noopener"><code>0xe6e7ec8dfbacc0dbfc8e838ff2a49a252ab4ff85</code></a></td></tr>
+  <tr><td>MPC 금고</td><td><a href="https://polygonscan.com/address/0xf46e16da9cf96c19bfc5c5d550857c7a53ea7bc8" target="_blank" rel="noopener"><code>0xf46e16da9cf96c19bfc5c5d550857c7a53ea7bc8</code></a></td></tr>
+  <tr><td>Gate 입금주소 (11/30 사용)</td><td><a href="https://polygonscan.com/address/0xf122b81a1f49d7d94e4267620cb8dff2cf303868" target="_blank" rel="noopener"><code>0xf122b81a1f49d7d94e4267620cb8dff2cf303868</code></a></td></tr>
+  <tr><td>Gate 거래소 금고</td><td><a href="https://polygonscan.com/address/0x0d0707963952f2fba59dd06f2b425ace40b492fe" target="_blank" rel="noopener"><code>0x0d0707963952f2fba59dd06f2b425ace40b492fe</code></a></td></tr>
+  <tr><td>Bitget 입금주소 (11/30 사용)</td><td><a href="https://polygonscan.com/address/0xd48c8234e98964833c2ca88bf34e551b81732e3f" target="_blank" rel="noopener"><code>0xd48c8234e98964833c2ca88bf34e551b81732e3f</code></a></td></tr>
+  <tr><td>Bitget 거래소 금고 (추정)</td><td><a href="https://polygonscan.com/address/0xed9ab5bc05a0152b9dc2f7902e8369af7bc18771" target="_blank" rel="noopener"><code>0xed9ab5bc05a0152b9dc2f7902e8369af7bc18771</code></a></td></tr>
+ </tbody>
+</table>
+<p><em>주의: 이 지갑들 주변에는 앞뒤 글자만 비슷한 가짜 주소와 "USDT0"처럼 보이는 가짜 토큰 기록이 섞여 있습니다(주소 포이즈닝). 주소를 복사할 때는 전체를 확인하십시오.</em></p>
+
+<h2 id="s9"><span class="no">9</span>이전 기록</h2>
+<p>9월에 정리한 회사 자금 추적(2~3월 8,078만 달러 유출, 5월 18일 지급정지 당시 잔고, 회사 설명과 블록체인 기록의 대조)은 보관함에 있습니다.</p>
+<p><a href="보관함/회사_자금흐름_추적.html" target="_blank" rel="noopener">회사 자금 흐름 (9월 기록) 새 창으로 보기 ↗</a></p>
+
+<div class="foot">블록체인 공개 기록을 바탕으로 정리했습니다. 지갑 별명과 해석은 추정이며 특정 개인을 지목하지 않습니다. 투자·법률 조언이 아닙니다.</div>
+</div>
+
+<script>
+const RPC=['https://polygon.drpc.org','https://polygon-bor-rpc.publicnode.com','https://1rpc.io/matic'];
+const USDT='0xc2132d05d31c914a87c6611c10748aeb04b58e8f';
+async function call(data){
+  for(const u of RPC){
+    try{
+      const r=await fetch(u,{method:'POST',headers:{'content-type':'application/json'},
+        body:JSON.stringify({jsonrpc:'2.0',id:1,method:'eth_call',params:[{to:USDT,data},'latest']})});
+      const j=await r.json(); if(j.result) return j.result;
+    }catch(e){}
+  }
+  return null;
+}
+(async()=>{
+  const cells=[...document.querySelectorAll('[data-bal]')]; let ok=0;
+  await Promise.all(cells.map(async c=>{
+    const r=await call('0x70a08231'+c.dataset.bal.slice(2).padStart(64,'0'));
+    if(r){ c.textContent=Math.round(parseInt(r,16)/1e6).toLocaleString('ko-KR'); ok++; } else c.textContent='읽기 실패';
+  }));
+  document.getElementById('upd').textContent=ok?`지금 잔액: ${new Date().toLocaleString('ko-KR')} 블록체인 기준`:'블록체인 연결 실패 — 잠시 후 새로고침해 주세요';
+})();
+</script>
+<script>
+const links=[...document.querySelectorAll('#jump a')],secs=links.map(a=>document.querySelector(a.getAttribute('href')));
+addEventListener('scroll',()=>{let k=-1;secs.forEach((x,i)=>{if(x.getBoundingClientRect().top<90)k=i;});links.forEach((a,i)=>a.classList.toggle('on',i===k));},{passive:true});
+</script>
+</body>
+</html>
