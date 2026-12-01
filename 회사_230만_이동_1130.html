@@ -79,11 +79,41 @@ h2{scroll-margin-top:56px}
 <h1>11월 30일, 회원 참여금 230만 달러는 어디로 갔나</h1>
 <p class="lede">폴리곤 블록체인 기록만으로 따라간 결과입니다. 숫자와 거래는 누구나 폴리곤스캔에서 다시 확인할 수 있고, <b>해석은 추정</b>입니다. 기준: 2026-11-30 18시(KST). 아래 "지금 잔액"은 페이지를 열 때마다 블록체인에서 새로 읽어 옵니다.</p>
 
-<nav class="jump" id="jump"><a href="#s1">돈이 간 길</a><a href="#s2">지금 잔액</a><a href="#s3">시간순</a><a href="#s4">1주 전 패턴</a><a href="#s5">같은 쪽 근거</a><a href="#s6">해석</a><a href="#s7">평소 출금</a><a href="#s8">지갑 주소</a><a href="#s9">이전 기록</a></nav>
+<nav class="jump" id="jump"><a href="#s0">회사 설명 확인</a><a href="#s1">돈이 간 길</a><a href="#s2">지금 잔액</a><a href="#s3">시간순</a><a href="#s4">1주 전 패턴</a><a href="#s5">같은 쪽 근거</a><a href="#s6">해석</a><a href="#s7">평소 출금</a><a href="#s8">지갑 주소</a><a href="#s9">이전 기록</a></nav>
 <div class="easy">
  <div class="e a"><div class="t">무슨 일이</div><h4>슈세 참여 지갑에서 230만 출금</h4><p>슈세 참여 지갑(CC2C)에서 15:44에 230만 USDT가 회사 운영지갑으로 나갔습니다. 이달 다른 출금보다 몇 배에서 수십 배 큰 금액입니다.</p></div>
  <div class="e b"><div class="t">어디로</div><h4>거래소 두 곳과 금고</h4><p>Gate 거래소 계좌에 100만, 그중 50만은 다시 Bitget 거래소 계좌로, 새 Safe 금고에 5만. 약 125만은 아직 운영지갑에 있습니다.</p></div>
  <div class="e c"><div class="t">무엇을 뜻하나</div><h4>상장 준비 또는 자금 이동</h4><p>거래소 안에서 쓰인 내역은 밖에서 보이지 않습니다. 상장 공지가 나오는지, 남은 돈이 어디로 가는지로 판단해야 합니다.</p></div>
+</div>
+
+<h2 id="s0"><span class="no">✓</span>회사 측 설명과 블록체인 확인 <span class="tag live">자동 확인</span></h2>
+<p>12월 1일 저녁 커뮤니티 대화방에서 회사 측 관계자가 이번 이동에 대해 설명했습니다. 말한 내용 중 <b>블록체인으로 확인할 수 있는 것</b>을 골라, 페이지를 열 때마다 실제 기록과 맞춰 봅니다.</p>
+<div class="card hi" id="ret-card">
+ <div class="kh">설명 ① "다시 들어올 수량이라 걱정 안 해도 된다" (Gate·Bitget으로 간 돈)</div>
+ <div style="display:flex;align-items:baseline;gap:10px;flex-wrap:wrap">
+  <div style="font-size:28px;font-weight:800;font-variant-numeric:tabular-nums" id="ret-amt">확인 중…</div>
+  <div style="color:var(--tx2);font-size:13.5px">/ 거래소로 나간 <b>100만 달러</b> 중 회사 지갑으로 돌아온 돈</div>
+ </div>
+ <div style="height:8px;background:var(--panel2);border-radius:6px;overflow:hidden;margin:10px 0 6px"><div id="ret-bar" style="height:100%;width:0;background:#2bb984"></div></div>
+ <div style="font-size:12.5px;color:var(--tx3)" id="ret-note">11/30 15:40 이후 거래소 쪽 주소에서 회사 지갑(운영지갑·금고·참여 지갑)으로 들어온 1만 달러 이상 테더를 셉니다.</div>
+ <div id="ret-list" style="font-size:12.5px;margin-top:6px"></div>
+</div>
+<table>
+ <tr><th>회사 측 설명 (요지)</th><th>블록체인 기록</th></tr>
+ <tr><td>"150만개" (100만 + 50만)이 나갔다</td><td>회사 밖으로 나간 돈은 <b>Gate 100만</b>입니다. 50만은 그 100만 중 일부가 Gate에서 Bitget으로 옮겨진 것이라, 합쳐서 150만이 나간 것은 아닙니다.</td></tr>
+ <tr><td>다시 들어올 돈이다</td><td>위 숫자로 자동 확인합니다. <b>언제까지</b> 돌아오는지는 말하지 않았습니다.</td></tr>
+ <tr><td>"회사의 유동성 자산이 필요함이 이유"</td><td>현금화 질문 바로 뒤에 나온 말이라 무엇을 가리키는지 분명하지 않습니다. 거래소에 넣은 이유라면, 거래소 안에서 무엇에 썼는지는 회사만 밝힐 수 있습니다.</td></tr>
+ <tr><td>월별 날짜·건수·수량·해시를 정리 중</td><td>정리한 표가 공개되면 이 페이지 기록과 한 줄씩 맞춰 볼 수 있습니다.</td></tr>
+ <tr><td>운영지갑 A에 남은 돈</td><td>지금 <b data-bal="0xd5ff3c616bf81242fc962ea73eacb8c65b8e2fae">…</b> 달러 (11/30 이후 안 움직였으면 약 125만)</td></tr>
+</table>
+<div class="card">
+ <div class="kh">같은 자리에서 나온 다른 말 · 날짜로 확인할 것</div>
+ <ul style="margin:4px 0 0;padding-left:18px;font-size:13.5px;color:var(--tx2)">
+  <li><b>SRK 보고서</b>: "곧 나온다(내일?)"는 이야기가 공지에 올라왔습니다. 나오면 발행 주체와 날짜를 확인할 것.</li>
+  <li><b>지분 완료</b>: "이번 달(12월)에". 12월 31일이 지나면 완료 여부를 확인할 것.</li>
+  <li><b>MPC 지급 기준</b>: "MPC 기준은 버전1". 뉴슈세(버전2)에 참여하지 않은 회원도 포함된다는 뜻으로 읽힙니다. 공식 공지로 확인이 필요합니다.</li>
+ </ul>
+ <p style="font-size:12.5px;color:var(--tx3);margin:8px 0 0">회원이 요구할 것: <b>돌아오는 날짜</b>, <b>거래소에 넣은 목적</b>, 돌아오지 않으면 <b>어디에 썼는지</b>. 이 세 가지만 밝히면 블록체인으로 누구나 확인할 수 있습니다.</p>
 </div>
 
 <h2 id="s1"><span class="no">1</span>돈이 간 길</h2>
@@ -227,6 +257,41 @@ async function call(data){
     if(r){ c.textContent=Math.round(parseInt(r,16)/1e6).toLocaleString('ko-KR'); ok++; } else c.textContent='읽기 실패';
   }));
   document.getElementById('upd').textContent=ok?`지금 잔액: ${new Date().toLocaleString('ko-KR')} 블록체인 기준`:'블록체인 연결 실패 — 잠시 후 새로고침해 주세요';
+})();
+</script>
+<script>
+/* 설명 ① 자동 확인: 11/30 15:40 이후 회사 지갑으로 거래소 쪽에서 돌아온 테더 */
+(async()=>{
+  const KEY='6R1X469D26ZTGUEMIVP599PPNXDIBBASE6',START=98210212,OUT=1000000;
+  const CO={'0xaaa4d5dd26eb1a2afe5fd5fb529fc24cee89cc2c':'슈세 참여 지갑','0xd5ff3c616bf81242fc962ea73eacb8c65b8e2fae':'운영지갑 A','0x2c0d0692180c6c07b9d0072af742a13a744e1bb1':'운영지갑 B',
+    '0xe141d4acdeb79439285502a1c0c3468083e5ec3d':'Safe 금고①','0xb204bed002fcc13a991c8801a410616470fcea58':'Safe 금고②','0x7cc2f8914b4d77b68355757286f146373f4bf7ad':'중앙 금고',
+    '0xf46e16da9cf96c19bfc5c5d550857c7a53ea7bc8':'MPC 금고','0xe6e7ec8dfbacc0dbfc8e838ff2a49a252ab4ff85':'정산 지급창구','0xb2e2f25f6ce26b5c36159165a75ebffe1cfa557c':'가스비 지갑'};
+  const EX={'0x0d0707963952f2fba59dd06f2b425ace40b492fe':'Gate','0xf122b81a1f49d7d94e4267620cb8dff2cf303868':'Gate','0xed9ab5bc05a0152b9dc2f7902e8369af7bc18771':'Bitget','0xd48c8234e98964833c2ca88bf34e551b81732e3f':'Bitget','0xf977814e90da44bfa03b6295a0616a897441acec':'Binance'};
+  const W=['0xd5ff3c616bf81242fc962ea73eacb8c65b8e2fae','0x2c0d0692180c6c07b9d0072af742a13a744e1bb1','0xe141d4acdeb79439285502a1c0c3468083e5ec3d','0xb204bed002fcc13a991c8801a410616470fcea58',
+    '0x7cc2f8914b4d77b68355757286f146373f4bf7ad','0xf46e16da9cf96c19bfc5c5d550857c7a53ea7bc8','0xaaa4d5dd26eb1a2afe5fd5fb529fc24cee89cc2c'];
+  const sleep=ms=>new Promise(r=>setTimeout(r,ms)),seen=new Set(),hits=[];let fail=0;
+  for(const a of W){
+    try{
+      const u=`https://api.etherscan.io/v2/api?chainid=137&module=account&action=tokentx&address=${a}&contractaddress=${USDT}&startblock=${START}&sort=desc&page=1&offset=300&apikey=${KEY}`;
+      const j=await (await fetch(u)).json();
+      if(!Array.isArray(j.result)){if(!/No transactions/.test(j.message+j.result))fail++;continue;}
+      for(const x of j.result){
+        const f=x.from.toLowerCase(),t=x.to.toLowerCase(),v=x.value/1e6,id=x.hash+f+t+x.value;
+        if(t!==a||CO[f]||seen.has(id))continue;
+        // 참여 지갑은 회원 입금이 많아 거래소 주소이거나 10만 이상만, 나머지 회사 지갑은 1만 이상
+        if(EX[f]?v>=10000:(a===W[6]?v>=100000:v>=10000)){seen.add(id);hits.push({ts:+x.timeStamp,v,f,t,tx:x.hash});}
+      }
+    }catch(e){fail++;}
+    await sleep(260);
+  }
+  const sum=hits.reduce((s,h)=>s+h.v,0),pct=Math.min(100,sum/OUT*100);
+  document.getElementById('ret-amt').textContent=Math.round(sum).toLocaleString('ko-KR')+' 달러';
+  document.getElementById('ret-bar').style.width=pct+'%';
+  const tm=new Date().toLocaleString('ko-KR',{month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit'});
+  document.getElementById('ret-note').innerHTML=(sum?`돌아온 비율 <b>${pct.toFixed(0)}%</b> · `:`<b style="color:var(--s2)">아직 돌아온 돈 없음</b> · `)+`${tm} 블록체인 기준`+(fail?` · 일부 지갑 읽기 실패(${fail})`:'');
+  if(!sum)document.getElementById('ret-card').classList.replace('hi','warn');
+  document.getElementById('ret-list').innerHTML=hits.sort((a,b)=>b.ts-a.ts).map(h=>{const d=new Date(h.ts*1000);
+    return `<div style="padding:4px 0;border-top:1px solid var(--line)"><a href="https://polygonscan.com/tx/${h.tx}" target="_blank" rel="noopener" style="color:inherit;text-decoration:none">${d.getMonth()+1}/${d.getDate()} ${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')} · ${EX[h.f]?EX[h.f]+' 거래소':'<code>'+h.f.slice(0,6)+'…'+h.f.slice(-4)+'</code>'} → ${CO[h.t]} · <b>${Math.round(h.v).toLocaleString('ko-KR')}</b> 달러 ↗</a></div>`;}).join('');
 })();
 </script>
 <script>
