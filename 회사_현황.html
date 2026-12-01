@@ -101,7 +101,7 @@ dl.g dt{font-weight:700;color:var(--tx);white-space:nowrap} dl.g dd{margin:0}
 <body>
 <div class="wrap">
 <div class="top"><h1>회사 현황</h1><div class="sub" id="upd">불러오는 중…</div><button class="btn" id="refresh">↻ 새로 읽기</button></div>
-<div class="headline" id="headline">계산 중…</div>
+<div style="height:6px"></div>
 
 <div class="kpis">
  <div class="c"><div class="l"><i style="background:var(--in)"></i>회사 테더 보유</div><div class="v" id="hold-u">…</div><div class="k" id="hold-u-k"></div>
@@ -361,7 +361,7 @@ function drawFlows(){
 
 /* ---------- 한 줄 요약 · 시작 ---------- */
 function headline(){
-  if(ST.U==null||ST.inU==null)return;
+  if(!$('headline')||ST.U==null||ST.inU==null)return;
   const a=`회사 지갑에 지금 테더 <b>${dol(ST.U)}</b>${RATE?`(${krw(ST.U)})`:''}와 SUT <b>${man(ST.S1)}개</b>가 있습니다.`;
   const b=` 최근 7일(${ST.range}) 테더 <b>${dol(ST.inU)}</b>가 들어오고 <b>${dol(ST.out)}</b>가 나갔습니다`;
   const c=ST.oth/ST.inU>=0.1?` — 그중 <span class="bad">${dol(ST.oth)}는 회사가 따로 옮긴 돈</span>입니다.`:'.';
