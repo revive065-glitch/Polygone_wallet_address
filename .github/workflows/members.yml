@@ -1,0 +1,57 @@
+name: 참여 인원 자료 갱신
+
+on:
+  schedule:
+    - cron: "41 * * * *"   # 매시간 41분
+  workflow_dispatch: {}
+  push:
+    branches: [main]
+    paths: ["tools/build_members.py", ".github/workflows/members.yml"]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-members
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install requests
+      - name: 지난번 집계 상태 받기 (members-cache 브랜치)
+        run: |
+          mkdir -p tools/cache
+          if git fetch -q --depth=1 origin members-cache; then
+            git show FETCH_HEAD:members_state.json.gz > tools/cache/members_state.json.gz
+            ls -l tools/cache
+          else
+            echo "저장된 상태 없음: 처음부터 읽음"
+          fi
+      - name: 블록체인 조회해서 data/members.json 만들기
+        env:
+          ETHERSCAN_KEY: ${{ secrets.ETHERSCAN_KEY }}
+          TIME_LIMIT_MIN: "45"
+        run: python tools/build_members.py
+      - name: 집계 상태 보관 (기록 없이 덮어씀)
+        run: |
+          d=$(mktemp -d); cp tools/cache/members_state.json.gz "$d/"; cd "$d"
+          git init -q; git checkout -q --orphan members-cache
+          git config user.name "status-bot"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add members_state.json.gz; git commit -qm "참여 인원 집계 상태"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" members-cache
+      - name: 바뀐 자료 올리기
+        run: |
+          git config user.name "status-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/members.json
+          git diff --cached --quiet && exit 0
+          git commit -m "참여 인원 갱신 $(TZ=Asia/Seoul date '+%m-%d %H:%M')"
+          for i in 1 2 3; do git pull --rebase --autostash && git push && exit 0; sleep 5; done
+          exit 1
