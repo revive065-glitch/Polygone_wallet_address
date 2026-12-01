@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#161826">
+<title>참여 인원</title>
+<meta name="description" content="뉴슈세에 참여한 지갑 수. 주정산 받는 지갑, 새로 들어온 지갑, 주별 추이.">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+<style>
+:root{--bg:#161826;--panel:#1c1e2c;--panel2:#232532;--line:#292b31;--line2:#3f424d;--tx:#e9e9ed;--tx2:#b2b6ca;--tx3:#75798c;
+ --ac:#9184d9;--in:#3987e5;--pay:#c9a227;--new:#199e70;--up:#2bb984;--dn:#f08a68}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font-size:14.5px;line-height:1.55;
+ font-family:"Inter",system-ui,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;-webkit-text-size-adjust:100%}
+.wrap{max-width:1120px;margin:0 auto;padding:12px 16px 60px;
+ padding-left:max(16px,env(safe-area-inset-left));padding-right:max(16px,env(safe-area-inset-right))}
+.top{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.top h1{font-size:19px;margin:0;font-weight:800}
+.top .sub{color:var(--tx3);font-size:12px;flex:1}
+.kpis{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+@media(min-width:700px){.kpis{grid-template-columns:repeat(3,1fr)}}
+.c{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px 12px;min-width:0}
+.c.main{border-color:#5b4f9e}
+.c .l{font-size:12px;color:var(--tx2);display:flex;align-items:center;gap:5px}
+.c .l i{width:9px;height:9px;border-radius:2px;display:inline-block;flex:none}
+.c .v{font-size:24px;font-weight:800;line-height:1.2;font-variant-numeric:tabular-nums;letter-spacing:-.4px;margin-top:2px;white-space:nowrap}
+.c .v small{font-size:13px;font-weight:700;color:var(--tx2);margin-left:2px}
+.c .d{font-size:11.5px;color:var(--tx3);margin-top:3px;line-height:1.45}
+.up{color:var(--up)} .dn{color:var(--dn)}
+.grid{display:grid;grid-template-columns:1fr;gap:8px;margin-top:8px}
+@media(min-width:900px){.grid{grid-template-columns:1fr 1fr}}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px 10px 6px;min-width:0}
+.ct{font-size:13.5px;font-weight:700;margin:0 3px 2px}
+.leg{font-size:11.5px;color:var(--tx2);margin:0 3px 2px}
+.cv{position:relative;touch-action:pan-y;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
+.cv *{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+svg{display:block;width:100%;height:auto}
+.tip{position:absolute;top:2px;pointer-events:none;background:#0f1019;border:1px solid var(--line2);border-radius:8px;padding:5px 8px;
+ font-size:11.5px;line-height:1.5;white-space:nowrap;opacity:0;transition:opacity .1s;transform:translateX(-50%);z-index:2}
+.tip.on{opacity:1} .tip b{display:block;color:var(--tx)}
+details.more{background:var(--panel);border:1px solid var(--line);border-radius:12px;margin:8px 0 0}
+details.more>summary{cursor:pointer;list-style:none;padding:10px 13px;font-weight:700;font-size:13.5px;display:flex;gap:8px}
+details.more>summary::-webkit-details-marker{display:none}
+details.more>summary::after{content:"펼치기 ▾";margin-left:auto;font-size:11.5px;color:var(--tx3);font-weight:600}
+details.more[open]>summary::after{content:"접기 ▴"}
+details.more .in{padding:0 13px 10px}
+table{width:100%;border-collapse:collapse;font-size:12.5px}
+th,td{padding:6px 5px;border-bottom:1px solid var(--line);text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+th{color:var(--tx3);font-weight:600;font-size:11px} th:first-child,td:first-child{text-align:left}
+tr.cur td{background:rgba(145,132,217,.07)}
+.tw{overflow-x:auto}
+ul.n{margin:0;padding-left:18px;color:var(--tx2);font-size:13px} ul.n li{margin:3px 0}
+.busy{background:#2a2414;border:1px solid #5c4a1a;color:#e8c96a;border-radius:10px;padding:8px 12px;font-size:12.5px;margin-bottom:8px;display:none}
+.skel{color:var(--tx3);font-size:12.5px;padding:8px 2px}
+.foot{margin-top:18px;font-size:11.5px;color:var(--tx3);border-top:1px solid var(--line);padding-top:10px}
+@media(max-width:520px){.c .v{font-size:20px}.top .sub{font-size:11px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="top"><h1>참여 인원</h1><div class="sub" id="upd">불러오는 중…</div></div>
+<div class="busy" id="busy">처음 집계하는 중이라 숫자가 아직 다 차지 않았습니다. 몇 시간 안에 채워집니다.</div>
+
+<div class="kpis">
+ <div class="c main"><div class="l"><i style="background:var(--pay)"></i>지금 주정산 받는 지갑</div><div class="v" id="k-pay">…</div><div class="d" id="k-pay-d">최근 7일 동안 주정산을 받은 지갑 수 · 지금 참여 중인 규모에 가장 가까운 숫자</div></div>
+ <div class="c"><div class="l"><i style="background:var(--in)"></i>참여금을 보낸 지갑 (누적)</div><div class="v" id="k-dep">…</div><div class="d" id="k-dep-d"></div></div>
+ <div class="c"><div class="l"><i style="background:var(--new)"></i>이번 주 새로 들어온 지갑</div><div class="v" id="k-new">…</div><div class="d" id="k-new-d"></div></div>
+ <div class="c"><div class="l"><i style="background:var(--in)"></i>최근 30일 참여금 보낸 지갑</div><div class="v" id="k-d30">…</div><div class="d" id="k-d30-d"></div></div>
+ <div class="c"><div class="l"><i style="background:var(--pay)"></i>주정산을 받아 본 지갑 (누적)</div><div class="v" id="k-pt">…</div><div class="d" id="k-pt-d"></div></div>
+ <div class="c"><div class="l"><i style="background:var(--dn)"></i>주정산이 끊긴 지갑</div><div class="v" id="k-gone">…</div><div class="d">받은 적은 있지만 최근 2주 동안 한 번도 안 받은 지갑 (만기·탈퇴 등)</div></div>
+</div>
+
+<div class="grid">
+ <div class="card"><div class="ct">주별 주정산 받은 지갑 수</div><div class="leg" id="g1-leg"></div><div class="cv" id="g1"><div class="skel">불러오는 중…</div></div></div>
+ <div class="card"><div class="ct">주별 새로 들어온 지갑 수</div><div class="leg">그 주에 처음으로 참여 지갑에 테더·SUT를 보낸 지갑</div><div class="cv" id="g2"><div class="skel">불러오는 중…</div></div></div>
+ <div class="card"><div class="ct">주별 참여금 보낸 지갑 수</div><div class="leg">그 주에 참여 지갑에 테더·SUT를 한 번 이상 보낸 지갑 (새 지갑 + 기존 지갑)</div><div class="cv" id="g3"><div class="skel">불러오는 중…</div></div></div>
+ <div class="card"><div class="ct">이 숫자를 읽을 때</div><ul class="n">
+  <li><b>지갑 수 ≠ 사람 수.</b> 한 사람이 지갑을 여러 개 쓰거나(본인·가족 계정), 리더가 여러 명 몫을 한 지갑으로 넣으면 실제 인원과 다릅니다.</li>
+  <li>그래서 <b>"지금 주정산 받는 지갑"</b>을 현재 참여 인원의 기준으로 봅니다. 회사가 매주 실제로 돈을 보내는 주소 수라 부풀리기 어렵습니다.</li>
+  <li>회사 지갑끼리 오간 돈은 빼고 셉니다.</li>
+  <li>SUT 입금은 2025년 12월부터, 테더 입금과 주정산은 처음부터 셉니다.</li>
+  <li id="heavy-li" style="display:none"></li>
+ </ul></div>
+</div>
+
+<details class="more"><summary>주별 숫자 표</summary><div class="in tw"><table id="weeks"></table></div></details>
+
+<div class="foot">폴리곤 블록체인 공개 기록(슈세 참여 지갑 0xaaa4…cc2c, 정산 지급창구 0xe6e7…ff85)으로 센 숫자입니다. 매시간 자동 갱신됩니다. 지갑 수는 실제 사람 수와 다를 수 있으며 투자·법률 조언이 아닙니다.</div>
+</div>
+
+<script>
+const nf=(v,d=0)=>Number(v).toLocaleString('ko-KR',{maximumFractionDigits:d});
+const man=v=>Math.abs(v)>=1e4?nf(v/1e4,Math.abs(v)>=1e5?0:1)+'만':nf(v);
+const md=d=>d.slice(5).replace('-','/');
+const $=id=>document.getElementById(id);
+const ppl=v=>nf(v)+'<small>개</small>';
+const chg=(c,p,unit='개')=>{if(!p)return '';const d=c-p;return `지난주보다 <b class="${d>=0?'up':'dn'}">${d>=0?'+':'−'}${nf(Math.abs(d))}${unit}</b>`;};
+
+function frame(W,H,L,T,Bt,mx){
+  const y=v=>T+(H-T-Bt)*(1-v/mx);let g='';
+  for(let i=0;i<=4;i++){const v=mx/4*i;g+=`<line x1="${L}" x2="${W-6}" y1="${y(v)}" y2="${y(v)}" stroke="#292b31"/><text x="${L-5}" y="${y(v)+4}" fill="#75798c" font-size="11" text-anchor="end">${man(v)}</text>`;}
+  return {y,g};
+}
+function hover(el,W,L,n,step,x0,html){
+  const svg=el.querySelector('svg'),tip=el.querySelector('.tip'),hl=el.querySelector('.hl');
+  const hide=()=>{tip.classList.remove('on');hl.setAttribute('opacity',0);};
+  const show=ev=>{const r=svg.getBoundingClientRect(),x=(ev.clientX-r.left)/r.width*W;if(x<L)return hide();
+    const i=Math.max(0,Math.min(n-1,Math.floor((x-L)/step)));const cx=x0(i);hl.setAttribute('x',cx-step/2);hl.setAttribute('opacity',.12);
+    tip.innerHTML=html(i);tip.style.left=Math.max(85,Math.min(r.width-85,cx/W*r.width))+'px';tip.classList.add('on');};
+  svg.addEventListener('pointermove',show);svg.addEventListener('pointerdown',show);
+  svg.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse')hide();});
+  el.addEventListener('contextmenu',e=>e.preventDefault());
+  document.addEventListener('pointerdown',e=>{if(!el.contains(e.target))hide();});
+}
+/* 주별 막대. cur = 마지막 주가 진행 중이면 흐리게 */
+function bars(id,labels,vals,c,cur){
+  const el=$(id),W=560,H=200,L=44,R=6,T=8,Bt=22,n=labels.length,bw=(W-L-R)/n;
+  const mx=Math.max(1,...vals)*1.1;let {y,g}=frame(W,H,L,T,Bt,mx);
+  vals.forEach((v,i)=>{if(v>0)g+=`<rect x="${L+i*bw+bw*.12}" y="${y(v)}" width="${bw*.76}" height="${y(0)-y(v)}" fill="${c}" opacity="${cur&&i===n-1?.45:1}"/>`;});
+  const st=Math.ceil(n/7);labels.forEach((d,i)=>{if(i%st===0)g+=`<text x="${L+i*bw+bw/2}" y="${H-6}" fill="#75798c" font-size="11" text-anchor="middle">${md(d)}</text>`;});
+  g+=`<rect class="hl" x="0" y="${T}" width="${bw}" height="${H-T-Bt}" fill="#9184d9" opacity="0"/>`;
+  el.innerHTML=`<svg viewBox="0 0 ${W} ${H}" role="img">${g}</svg><div class="tip"></div>`;
+  hover(el,W,L,n,bw,i=>L+i*bw+bw/2,i=>{const p=i?vals[i-1]:0,dv=vals[i]-p;
+    return `<b>${md(labels[i])} 주 (월~일)${cur&&i===n-1?' · 진행 중':''}</b>${nf(vals[i])}개`+(i?`<br><span class="${dv>=0?'up':'dn'}">${dv>=0?'+':'−'}${nf(Math.abs(dv))}</span> 전주 대비`:'');});
+}
+
+async function load(){
+  const M=await (await fetch('data/members.json?'+Date.now())).json();
+  const kd=s=>{const [d,t]=s.split(' ');const [,m,dd]=d.split('-');return `${+m}월 ${+dd}일 ${t}`;};
+  $('upd').textContent=`${kd(M.updated)} 기준 · 매시간 자동 갱신`;
+  const pend=M.pending||(M.complete?[]:['dep_u','dep_s','pay']),payWait=pend.includes('pay');
+  if(pend.length){const nm={dep_u:'테더 입금',dep_s:'SUT 입금',pay:'주정산'};
+    $('busy').textContent=`처음 집계하는 중입니다 (${pend.map(k=>nm[k]).join('·')} 기록 읽는 중). 숫자가 아직 다 차지 않았고, 몇 시간 안에 채워집니다.`;$('busy').style.display='block';}
+  const W=M.weeks.filter(r=>r[0]>='2025-09-01');
+  const today=new Date(Date.now()+9*3600e3).toISOString().slice(0,10);
+  const thisMon=(()=>{const d=new Date(today+'T12:00:00Z');d.setUTCDate(d.getUTCDate()-((d.getUTCDay()+6)%7));return d.toISOString().slice(0,10);})();
+  const cur=W.length&&W[W.length-1][0]===thisMon;
+  const full=cur?W.slice(0,-1):W, last=full[full.length-1]||[0,0,0,0], prev=full[full.length-2]||[0,0,0,0], now=W[W.length-1]||[0,0,0,0];
+  const wait='<small style="margin:0">집계 중</small>';
+  $('k-pay').innerHTML=payWait?wait:ppl(M.pay_7);
+  $('k-pay-d').innerHTML=`최근 7일 동안 주정산을 받은 지갑 · 지금 참여 중인 규모에 가장 가까운 숫자`+(M.pay_14?`<br>최근 14일 ${nf(M.pay_14)}개 · 30일 ${nf(M.pay_30)}개`:'');
+  $('k-dep').innerHTML=ppl(M.dep_total);
+  $('k-dep-d').textContent=M.dep_first?`${M.dep_first.slice(0,7).replace('-','년 ')}월부터 참여 지갑에 테더·SUT를 한 번이라도 보낸 지갑`:'';
+  $('k-new').innerHTML=ppl(cur?now[1]:0);
+  $('k-new-d').innerHTML=`${md(thisMon)}부터 오늘까지 · 지난주 전체 ${nf(last[1])}개`;
+  $('k-d30').innerHTML=ppl(M.dep_30);
+  $('k-d30-d').innerHTML=`최근 7일 ${nf(M.dep_7)}개`;
+  $('k-pt').innerHTML=ppl(M.pay_total);
+  $('k-pt-d').textContent=M.pay_first?`주정산이 시작된 ${md(M.pay_first)}부터 한 번이라도 받은 지갑`:'';
+  $('k-gone').innerHTML=payWait?wait:ppl(Math.max(0,M.pay_total-M.pay_14));
+  const P=W.filter(r=>!M.pay_first||r[0]>=M.pay_first.slice(0,8)+'01'||r[3]>0);
+  $('g1-leg').innerHTML=`회사가 그 주에 실제로 주정산을 보낸 지갑 · 지난주 <b style="color:var(--tx)">${nf(last[3])}개</b> ${chg(last[3],prev[3])}`;
+  bars('g1',P.map(r=>r[0]),P.map(r=>r[3]),'#c9a227',cur);
+  bars('g2',W.map(r=>r[0]),W.map(r=>r[1]),'#199e70',cur);
+  bars('g3',W.map(r=>r[0]),W.map(r=>r[2]),'#3987e5',cur);
+  $('weeks').innerHTML='<tr><th>주 (월~일)</th><th>새 지갑</th><th>참여금 보낸 지갑</th><th>주정산 받은 지갑</th></tr>'+
+    W.slice().reverse().map((r,i)=>`<tr class="${cur&&i===0?'cur':''}"><td>${md(r[0])}~${cur&&i===0?' (진행 중)':''}</td><td>${nf(r[1])}</td><td>${nf(r[2])}</td><td>${r[3]?nf(r[3]):'—'}</td></tr>`).join('');
+  if(M.heavy&&M.heavy.length){const h=M.heavy[0];
+    $('heavy-li').style.display='';$('heavy-li').innerHTML=`참여금을 가장 많이 보낸 주소는 <code>${h[0].slice(0,6)}…${h[0].slice(-4)}</code>로 ${nf(h[1])}번 보냈습니다. 이런 주소는 여러 사람 몫을 모아 넣는 리더·거래소 지갑일 수 있어, 실제 인원은 지갑 수보다 많을 수도 있습니다.`;}
+}
+load().catch(e=>{$('upd').textContent='자료를 못 읽었습니다';console.error(e);});
+</script>
+</body>
+</html>
