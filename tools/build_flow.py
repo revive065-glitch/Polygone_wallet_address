@@ -49,23 +49,27 @@ def es(**p):
     raise RuntimeError("etherscan 실패")
 
 
-def gate(params):
+def gate(params, url=GATE):
+    last = ""
     for _ in range(8):
         try:
-            r = requests.get(GATE, params=params, timeout=30)
+            r = requests.get(url, params=params, timeout=30)
             if r.status_code == 200: return r.json()
             if r.status_code == 429: time.sleep(3); continue
-            print("gate", r.status_code, r.text[:200])
-        except Exception:
-            pass
+            last = f"HTTP {r.status_code} {r.text[:160]}"
+            if r.status_code in (403, 451): break      # 지역 차단 등: 재시도해도 소용없음
+        except Exception as e:
+            last = repr(e)[:160]
         time.sleep(2)
-    raise RuntimeError("gate 실패")
+    raise RuntimeError("gate 실패: " + last)
 
 
 # ── 상태 ──────────────────────────────────────────────
 st = json.load(open(OUT, encoding="utf-8")) if os.path.exists(OUT) else {}
 days = st.get("days", {}); hours = st.get("hours", {}); big = st.get("big", [])
 cur = st.get("cursor", {})
+px_hour = st.get("px_hour", {})   # 시간별 종가 (KST)
+errors = {}
 now = int(time.time())
 
 
@@ -93,7 +97,7 @@ def run_gate():
             return window(a, m) + window(m + 1, b)
         return rows
 
-    a = t0; best = (last_id, t0)
+    a = t0; best = (last_id, t0); buf = []
     while a <= end:
         b = min(a + 3600 - 1, end)
         rows = window(a, b)
@@ -101,11 +105,11 @@ def run_gate():
             i = int(x["id"])
             if i <= last_id: continue
             ts = int(x["create_time"]); amt = float(x["amount"]); px = float(x["price"])
-            add(ts, "gate", 1 if x["side"] == "buy" else -1, amt, amt * px); n += 1
+            buf.append((ts, 1 if x["side"] == "buy" else -1, amt, amt * px)); n += 1
             if i > best[0]: best = (i, ts)
         a = b + 1
         time.sleep(0.06)
-    last_id = best[0]
+    for t in buf: add(t[0], "gate", *t[1:])          # 끝까지 읽은 뒤에만 반영 (중간 실패 시 중복 방지)
     cur["gate_id"], cur["gate_ts"] = best[0], best[1]
     p = gate({"currency_pair": "SUT_USDT", "limit": 1})
     return n, float(p[0]["price"]) if p else None
@@ -152,6 +156,7 @@ def run_pool(src, address, topic0, topic1):
         bn = int(x["blockNumber"], 16)
         if bn > maxb: maxb = bn
         if (bn, li) >= last: last = (bn, li); price = (sp / 2 ** 96) ** 2 * 1e12
+        if src == "v3": pool_px[khour(ts)] = round((sp / 2 ** 96) ** 2 * 1e12, 5)
     cur[key_b] = maxb
     cur[key_seen] = [f"{h}:{li}" for (h, li), x in rows.items() if int(x["blockNumber"], 16) == maxb]
     return n, price
@@ -164,10 +169,36 @@ def krw():
         return st.get("krw")
 
 
-ng, pg = run_gate()
-n3, p3 = run_pool("v3", V3_POOL, V3_SWAP, None)
-n4, p4 = run_pool("v4", V4_PM, V4_SWAP, V4_POOL)
-print(f"새 체결: gate {ng}, v3 {n3}, v4 {n4}")
+pool_px = {}
+
+
+def safe(name, fn, *a):
+    try:
+        return fn(*a)
+    except Exception as e:
+        errors[name] = str(e)[:300]; print("실패", name, errors[name])
+        return 0, None
+
+
+def candles():
+    """Gate 1시간봉 → 시간별 종가 (KST 시각 기준)"""
+    rows = gate({"currency_pair": "SUT_USDT", "interval": "1h", "limit": 24 * 31}, "https://api.gateio.ws/api/v4/spot/candlesticks")
+    for r in rows: px_hour[khour(int(r[0]))] = float(r[2])
+    return len(rows), None
+
+
+ng, pg = safe("gate", run_gate)
+n3, p3 = safe("v3", run_pool, "v3", V3_POOL, V3_SWAP, None)
+n4, p4 = safe("v4", run_pool, "v4", V4_PM, V4_SWAP, V4_POOL)
+nc, _ = safe("gate_candles", candles)
+if "gate_candles" in errors:                 # Gate 시세를 못 받으면 V3 풀 마지막 체결가로 채움
+    for k, v in pool_px.items(): px_hour.setdefault(k, v)
+print(f"새 체결: gate {ng}, v3 {n3}, v4 {n4}, 시간봉 {nc}")
+# 일별 시가·종가·고가·저가 (KST 하루, 시간별 종가 기준)
+px_day = {}
+for k in sorted(px_hour):
+    d = px_day.setdefault(k[:10], [px_hour[k]] * 4)   # 시가, 종가, 고가, 저가
+    d[1] = px_hour[k]; d[2] = max(d[2], px_hour[k]); d[3] = min(d[3], px_hour[k])
 
 # 정리: 시간별·큰 체결은 최근 것만, 숫자 반올림
 cut_h = khour(now - HOUR_KEEP * 3600)
@@ -180,6 +211,7 @@ if p3: price["v3"] = round(p3, 5)
 if p4: price["v4"] = round(p4, 5)
 out = dict(updated=now, updated_kst=datetime.datetime.fromtimestamp(now, KST).strftime("%Y-%m-%d %H:%M"),
            krw=krw(), price=price, days=rnd(days), hours=rnd(hours), big=big, cursor=cur,
+           px_hour={k: v for k, v in sorted(px_hour.items()) if k >= khour(now - 120 * 86400)}, px_day=px_day, errors=errors,
            note="매수/매도 = 시장가로 먼저 주문한 쪽(taker) 기준. 배열 = [매수SUT, 매도SUT, 매수USDT, 매도USDT, 매수건, 매도건]")
 json.dump(out, open(OUT, "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
-print("저장", OUT, "일수", len(out["days"]))
+print("저장", OUT, "일수", len(out["days"]), "오류", errors or "없음")

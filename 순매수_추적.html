@@ -57,6 +57,7 @@ ul.n{margin:0;padding:2px 4px 6px 20px;color:var(--tx2);font-size:12.5px} ul.n l
 <body>
 <div class="wrap">
 <div class="top"><h1>SUT 순매수 · 순매도</h1><div class="sub" id="upd">불러오는 중…</div></div>
+<div id="err" style="display:none;background:#2a1a1c;border:1px solid #5c2a2e;color:#f3a3a9;border-radius:10px;padding:7px 12px;font-size:12.5px;margin-bottom:8px"></div>
 
 <div class="bar">
  <div class="seg" id="srcSeg">
@@ -64,6 +65,10 @@ ul.n{margin:0;padding:2px 4px 6px 20px;color:var(--tx2);font-size:12.5px} ul.n l
   <button data-s="gate" aria-pressed="false"><i style="background:var(--gate)"></i>Gate.io</button>
   <button data-s="v3" aria-pressed="false"><i style="background:var(--v3)"></i>유니스왑 V3</button>
   <button data-s="v4" aria-pressed="false"><i style="background:var(--v4)"></i>유니스왑 V4</button>
+ </div>
+ <div class="seg" id="lineSeg">
+  <button data-l="px" aria-pressed="true">선: 종가</button>
+  <button data-l="cum" aria-pressed="false">선: 누적</button>
  </div>
  <div class="seg" id="unitSeg">
   <button data-u="usdt" aria-pressed="true">USDT</button>
@@ -80,13 +85,13 @@ ul.n{margin:0;padding:2px 4px 6px 20px;color:var(--tx2);font-size:12.5px} ul.n l
 </div>
 
 <div class="card">
- <div class="ct">일자별 순매수 (막대) · 누적 (선)</div>
- <div class="leg"><span><i style="background:var(--gate)"></i>Gate.io</span><span><i style="background:var(--v3)"></i>V3 풀</span><span><i style="background:var(--v4)"></i>V4 풀</span><span><i style="background:var(--tx);height:2px"></i>누적 순매수</span><span style="color:var(--tx3)">위 = 순매수, 아래 = 순매도 · 보라 점선 = 12/8 해제 시작</span></div>
+ <div class="ct">일자별 순매수 (막대) · <span id="lineName">SUT 종가</span> (선) <span style="color:var(--tx3);font-weight:500;font-size:12px">· 날짜는 한국 시간(KST) 0시~24시</span></div>
+ <div class="leg"><span><i style="background:var(--gate)"></i>Gate.io</span><span><i style="background:var(--v3)"></i>V3 풀</span><span><i style="background:var(--v4)"></i>V4 풀</span><span><i style="background:var(--tx);height:2px"></i><b id="lineLeg">SUT 종가 (Gate, USDT)</b></span><span style="color:var(--tx3)">위 = 순매수, 아래 = 순매도 · 보라 점선 = 12/8 해제 시작</span></div>
  <div class="cv" id="g1"><div class="skel">불러오는 중…</div></div>
 </div>
 
 <div class="card">
- <div class="ct">시간별 순매수 (최근 7일)</div>
+ <div class="ct">시간별 순매수 (최근 7일, KST) · SUT 가격 (선)</div>
  <div class="leg" id="g2leg">한 막대 = 1시간 · 해제 물량이 풀리는 요일·시간을 찾을 때 보세요</div>
  <div class="cv" id="g2"><div class="skel">불러오는 중…</div></div>
 </div>
@@ -121,7 +126,7 @@ const UNLOCK='2026-12-08';
 const COL={gate:'var(--gate)',v3:'var(--v3)',v4:'var(--v4)'};
 const NAME={gate:'Gate.io',v3:'V3 풀',v4:'V4 풀'};
 const SRCS=['gate','v3','v4'];
-let D=null, src='all', unit='usdt';
+let D=null, src='all', unit='usdt', line='px';
 
 const $=id=>document.getElementById(id);
 function val(a){ // a = [매수SUT, 매도SUT, 매수USDT, 매도USDT, 매수건, 매도건] → {b,s,n}
@@ -146,16 +151,20 @@ function md(k){const p=k.split('-');return (+p[1])+'/'+(+p[2]);}
 const WD='일월화수목금토';
 function wd(k){return WD[new Date(k+'T00:00:00+09:00').getUTCDay()];}
 
+function dayPx(k){return D.px_day?D.px_day[k]:null;}
+function chg(k){const ks=Object.keys(D.px_day||{}).sort(),i=ks.indexOf(k); if(i<1) return null; const a=D.px_day[ks[i-1]][1],b=D.px_day[k][1]; return (b/a-1)*100;}
 function kpi(id,keys){
   let b=0,s=0; const per={gate:0,v3:0,v4:0};
   keys.forEach(k=>{const p=pick(D.days[k],src); b+=p.b; s+=p.s; SRCS.forEach(x=>per[x]+=p.per[x].n);});
   const n=b-s; $(id).textContent=fmt(n,true); $(id).className='v '+cls(n);
   const extra=src==='all'?' · '+SRCS.map(x=>NAME[x]+' '+fmt(per[x],true)).join(' · '):'';
-  $(id+'d').textContent='매수 '+fmt(b)+' / 매도 '+fmt(s)+extra;
+  let pc=''; if(keys.length===1&&chg(keys[0])!=null){const c=chg(keys[0]); pc=` · 종가 ${dayPx(keys[0])[1].toFixed(4)} (${c>0?'+':''}${c.toFixed(1)}%)`;}
+  else if(keys.length>1&&dayPx(keys[0])&&dayPx(keys[keys.length-1])){const ks=Object.keys(D.px_day).sort(),i=ks.indexOf(keys[0]); const a=i>0?D.px_day[ks[i-1]][1]:dayPx(keys[0])[0],b=dayPx(keys[keys.length-1])[1]; const c=(b/a-1)*100; pc=` · 가격 ${a.toFixed(4)}→${b.toFixed(4)} (${c>0?'+':''}${c.toFixed(1)}%)`;}
+  $(id+'d').textContent='매수 '+fmt(b)+' / 매도 '+fmt(s)+pc+extra;
 }
 
 function chart(el,keys,book,opt){
-  const W=1080,H=opt.h||300,pl=56,pr=opt.cum?56:12,pt=12,pb=26;
+  const W=1080,H=opt.h||300,pl=56,pr=opt.line?60:12,pt=12,pb=26;
   const rows=keys.map(k=>{const p=pick(book[k],src);return {k,p};});
   const n=rows.length; if(!n){el.innerHTML='<div class="skel">자료 없음</div>';return;}
   const show=src==='all'?SRCS:[src];
@@ -163,12 +172,14 @@ function chart(el,keys,book,opt){
   rows.forEach(r=>{let up=0,dn=0; show.forEach(x=>{const v=r.p.per[x].n; if(v>0)up+=v; else dn+=v;}); r.up=up; r.dn=dn; mx=Math.max(mx,up); mn=Math.min(mn,dn);});
   const pad=(mx-mn)*0.08||1; mx+=pad; mn-=pad;
   const bw=(W-pl-pr)/n, X=i=>pl+bw*i, Y=v=>pt+(mx-v)/(mx-mn)*(H-pt-pb);
-  let cum=0; const cs=rows.map(r=>cum+=r.p.n); let cmx=Math.max(0,...cs), cmn=Math.min(0,...cs); const cp=(cmx-cmn)*.08||1; cmx+=cp; cmn-=cp;
+  let cum=0; const cums=rows.map(r=>cum+=r.p.n);
+  const cs=opt.line?opt.line(keys,cums):null; const ok=cs?cs.filter(v=>v!=null):[];
+  let cmx=ok.length?Math.max(...ok):1, cmn=ok.length?Math.min(...ok):0; if(opt.lineZero){cmx=Math.max(0,cmx);cmn=Math.min(0,cmn);} const cp=(cmx-cmn)*.08||cmx*.05||1; cmx+=cp; cmn-=cp;
   const YC=v=>pt+(cmx-v)/(cmx-cmn)*(H-pt-pb);
   let s=`<svg viewBox="0 0 ${W} ${H}" role="img">`;
   // 눈금
   for(let i=0;i<=4;i++){const v=mn+(mx-mn)*i/4,y=Y(v); s+=`<line x1="${pl}" x2="${W-pr}" y1="${y}" y2="${y}" stroke="var(--line)"/><text x="${pl-6}" y="${y+4}" fill="var(--tx3)" font-size="11" text-anchor="end">${fmt(v,true)}</text>`;
-    if(opt.cum){const c=cmn+(cmx-cmn)*i/4; s+=`<text x="${W-pr+6}" y="${YC(c)+4}" fill="var(--tx3)" font-size="11">${fmt(c,true)}</text>`;}}
+    if(cs){const c=cmn+(cmx-cmn)*i/4; s+=`<text x="${W-pr+6}" y="${YC(c)+4}" fill="var(--tx3)" font-size="11">${opt.lineFmt(c)}</text>`;}}
   s+=`<line x1="${pl}" x2="${W-pr}" y1="${Y(0)}" y2="${Y(0)}" stroke="var(--line2)"/>`;
   // 해제 시작선
   const ui=keys.findIndex(k=>k.slice(0,10)>=UNLOCK);
@@ -181,7 +192,8 @@ function chart(el,keys,book,opt){
       s+=`<rect x="${X(i)+g}" y="${y0}" width="${Math.max(bw-2*g,1)}" height="${Math.max(y1-y0,.5)}" fill="${COL[x]}"/>`;});
     if(opt.lab(r.k,i,n)) s+=`<text x="${X(i)+bw/2}" y="${H-8}" fill="var(--tx3)" font-size="11" text-anchor="middle">${opt.lab(r.k,i,n)}</text>`;
   });
-  if(opt.cum){ s+=`<polyline fill="none" stroke="var(--tx)" stroke-width="2" points="${cs.map((c,i)=>`${X(i)+bw/2},${YC(c)}`).join(' ')}"/>`; }
+  if(cs){ let seg=[],all=''; cs.forEach((c,i)=>{ if(c==null){ if(seg.length) all+=`<polyline fill="none" stroke="var(--tx)" stroke-width="2" points="${seg.join(' ')}"/>`; seg=[]; } else seg.push(`${X(i)+bw/2},${YC(c)}`); });
+    if(seg.length) all+=`<polyline fill="none" stroke="var(--tx)" stroke-width="2" points="${seg.join(' ')}"/>`; s+=all; }
   s+=`<rect id="hl" x="0" y="${pt}" width="${bw}" height="${H-pt-pb}" fill="rgba(255,255,255,.06)" style="display:none"/></svg><div class="tip"></div>`;
   el.innerHTML=s;
   const sv=el.querySelector('svg'),tip=el.querySelector('.tip'),hl=el.querySelector('#hl');
@@ -190,7 +202,7 @@ function chart(el,keys,book,opt){
     const R=rows[i]; hl.setAttribute('x',X(i)); hl.style.display='';
     tip.innerHTML=`<b>${opt.title(R.k)}</b>순매수 <span class="${cls(R.p.n)}">${fmt(R.p.n,true)}</span><br>매수 ${fmt(R.p.b)} · 매도 ${fmt(R.p.s)}`+
       (src==='all'?'<br>'+SRCS.map(x=>`<span style="color:${COL[x]}">■</span> ${NAME[x]} <span class="${cls(R.p.per[x].n)}">${fmt(R.p.per[x].n,true)}</span>`).join('<br>'):'')+
-      (opt.cum?`<br>누적 ${fmt(cs[i],true)}`:'');
+      (opt.tipExtra?opt.tipExtra(R.k,i,cums):'');
     tip.classList.add('on'); const px=(X(i)+bw/2)/W*r.width; tip.style.left=Math.min(Math.max(px-tip.offsetWidth/2,0),r.width-tip.offsetWidth)+'px';};
   sv.addEventListener('mousemove',mv); sv.addEventListener('touchstart',mv,{passive:true}); sv.addEventListener('touchmove',mv,{passive:true});
   sv.addEventListener('mouseleave',()=>{tip.classList.remove('on');hl.style.display='none';});
@@ -198,11 +210,11 @@ function chart(el,keys,book,opt){
 
 function table(keys){
   const one=src!=='all';
-  $('tb').querySelector('thead').innerHTML='<tr><th>날짜</th><th>매수</th><th>매도</th><th>순매수</th>'+(one?'':SRCS.map(x=>`<th><span style="color:${COL[x]}">■</span> ${NAME[x]}</th>`).join(''))+'<th>누적</th><th>매수/매도 건</th></tr>';
+  $('tb').querySelector('thead').innerHTML='<tr><th>날짜 (KST)</th><th>매수</th><th>매도</th><th>순매수</th><th>SUT 종가</th><th>전일 대비</th>'+(one?'':SRCS.map(x=>`<th><span style="color:${COL[x]}">■</span> ${NAME[x]}</th>`).join(''))+'<th>누적</th><th>매수/매도 건</th></tr>';
   let cum=0; const out=[];
   keys.forEach(k=>{const p=pick(D.days[k],src); cum+=p.n;
     let nb=0,ns=0; SRCS.forEach(x=>{if(!one||x===src){const a=D.days[k][x]; if(a){nb+=a[4];ns+=a[5];}}});
-    out.push(`<tr class="${k===UNLOCK?'mark':''}"><td>${md(k)} (${wd(k)})${k===UNLOCK?' <span class="pill" style="background:#3a3360;color:var(--ac)">해제 시작</span>':''}</td><td>${fmt(p.b)}</td><td>${fmt(p.s)}</td><td class="${cls(p.n)}"><b>${fmt(p.n,true)}</b></td>`+
+    out.push(`<tr class="${k===UNLOCK?'mark':''}"><td>${md(k)} (${wd(k)})${k===UNLOCK?' <span class="pill" style="background:#3a3360;color:var(--ac)">해제 시작</span>':''}</td><td>${fmt(p.b)}</td><td>${fmt(p.s)}</td><td class="${cls(p.n)}"><b>${fmt(p.n,true)}</b></td><td>${dayPx(k)?dayPx(k)[1].toFixed(4):'-'}</td><td class="${cls(chg(k)||0)}">${chg(k)!=null?(chg(k)>0?'+':'')+chg(k).toFixed(1)+'%':'-'}</td>`+
       (one?'':SRCS.map(x=>`<td class="${cls(p.per[x].n)}">${fmt(p.per[x].n,true)}</td>`).join(''))+
       `<td class="${cls(cum)}">${fmt(cum,true)}</td><td>${nb.toLocaleString()} / ${ns.toLocaleString()}</td></tr>`);});
   $('tb').querySelector('tbody').innerHTML=out.reverse().join('');
@@ -221,13 +233,15 @@ function render(){
   const today=keys[keys.length-1], yest=keys[keys.length-2];
   $('k0n').textContent=today?'('+md(today)+')':'';
   kpi('k0',[today]); kpi('k1',yest?[yest]:[]); kpi('k7',keys.slice(-7)); kpi('ku',keys.filter(k=>k>=UNLOCK));
-  chart($('g1'),keys,D.days,{h:320,cum:true,title:k=>md(k)+' ('+wd(k)+')',lab:(k,i,n)=>(i%Math.ceil(n/12)===0||i===n-1)?md(k):''});
+  chart($('g1'),keys,D.days,{h:320,line:line==='px'?(ks=>ks.map(k=>dayPx(k)?dayPx(k)[1]:null)):((ks,c)=>c),lineZero:line!=='px',lineFmt:line==='px'?(v=>v.toFixed(3)):(v=>fmt(v,true)),
+    tipExtra:(k,i,c)=>{const p=dayPx(k),ch=chg(k);return (p?`<br>종가 <b style="display:inline">${p[1].toFixed(4)}</b>`+(ch!=null?` <span class="${cls(ch)}">(${ch>0?'+':''}${ch.toFixed(1)}%)</span>`:'')+`<br>고가 ${p[2].toFixed(4)} · 저가 ${p[3].toFixed(4)}`:'')+`<br>누적 ${fmt(c[i],true)}`;},title:k=>md(k)+' ('+wd(k)+')',lab:(k,i,n)=>(i%Math.ceil(n/12)===0||i===n-1)?md(k):''});
   const hk=Object.keys(D.hours).sort();
-  chart($('g2'),hk,D.hours,{h:240,cum:false,title:k=>md(k.slice(0,10))+' ('+wd(k.slice(0,10))+') '+k.slice(11)+'시',lab:(k,i)=>k.slice(11)==='00'?md(k.slice(0,10)):''});
+  chart($('g2'),hk,D.hours,{h:240,line:ks=>ks.map(k=>D.px_hour?.[k]??null),lineFmt:v=>v.toFixed(3),tipExtra:k=>D.px_hour?.[k]!=null?`<br>가격 ${D.px_hour[k].toFixed(4)}`:'',title:k=>md(k.slice(0,10))+' ('+wd(k.slice(0,10))+') '+k.slice(11)+'시',lab:(k,i)=>k.slice(11)==='00'?md(k.slice(0,10)):''});
   table(keys); bigs();
 }
 
 document.querySelectorAll('#srcSeg button').forEach(b=>b.onclick=()=>{src=b.dataset.s;document.querySelectorAll('#srcSeg button').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));render();});
+document.querySelectorAll('#lineSeg button').forEach(b=>b.onclick=()=>{line=b.dataset.l;document.querySelectorAll('#lineSeg button').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));$('lineName').textContent=line==='px'?'SUT 종가':'누적 순매수'; $('lineLeg').textContent=line==='px'?'SUT 종가 (Gate, USDT)':'누적 순매수'; render();});
 document.querySelectorAll('#unitSeg button').forEach(b=>b.onclick=()=>{unit=b.dataset.u;document.querySelectorAll('#unitSeg button').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));render();});
 
 (async()=>{
@@ -235,6 +249,8 @@ document.querySelectorAll('#unitSeg button').forEach(b=>b.onclick=()=>{unit=b.da
   catch(e){ $('upd').textContent='자료를 불러오지 못했습니다'; return; }
   const p=D.price||{};
   $('upd').textContent=`${D.updated_kst} 갱신 · 매시간 자동 · 현재가 Gate ${p.gate??'-'} / V3 ${p.v3??'-'} USDT · 1 USDT = ${Math.round(D.krw||0).toLocaleString()}원`;
+  const E=D.errors||{}; const nm={gate:'Gate 체결',v3:'V3 풀',v4:'V4 풀',gate_candles:'Gate 시세'};
+  if(Object.keys(E).length){$('err').style.display='';$('err').textContent='최근 갱신에서 못 읽은 곳: '+Object.keys(E).map(k=>nm[k]||k).join(', ')+' (다음 갱신 때 다시 시도합니다)';}
   render();
 })();
 </script>
