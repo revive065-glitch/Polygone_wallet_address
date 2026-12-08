@@ -1,0 +1,40 @@
+name: SUT 순매수 자료 갱신
+
+on:
+  schedule:
+    - cron: "29 * * * *"   # 매시간 29분
+  workflow_dispatch: {}
+  push:
+    branches: [main]
+    paths: ["tools/build_flow.py", ".github/workflows/flow.yml"]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-flow
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install requests
+      - name: Gate 체결·유니스왑 스왑 읽어서 data/flow.json 갱신
+        env:
+          ETHERSCAN_KEY: ${{ secrets.ETHERSCAN_KEY }}
+        run: python tools/build_flow.py
+      - name: 바뀐 자료 올리기
+        run: |
+          git config user.name "status-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/flow.json
+          git diff --cached --quiet && exit 0
+          git commit -m "순매수 갱신 $(TZ=Asia/Seoul date '+%m-%d %H:%M')"
+          for i in 1 2 3; do git pull --rebase --autostash && git push && exit 0; sleep 5; done
+          exit 1
