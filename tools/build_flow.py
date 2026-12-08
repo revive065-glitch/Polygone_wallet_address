@@ -9,8 +9,7 @@ GitHub Actions(.github/workflows/flow.yml)가 매시간 실행. 노트북에서�
 import os, json, time, datetime, requests
 
 _kf = os.path.join(os.path.dirname(os.path.abspath(__file__)), "etherscan_key.txt")   # 노트북용 (git 제외)
-KEY = os.environ.get("ETHERSCAN_KEY") or (open(_kf).read().strip() if os.path.exists(_kf) else "")
-if not KEY: raise SystemExit("ETHERSCAN_KEY 환경변수 또는 tools/etherscan_key.txt 가 필요합니다")
+KEY = os.environ.get("ETHERSCAN_KEY") or (open(_kf).read().strip() if os.path.exists(_kf) else "") or "6R1X469D26ZTGUEMIVP599PPNXDIBBASE6"
 V3_POOL = "0x092295c92bab5e734c4a60dbc0f0ffdcdfc4e165"
 V3_SWAP = "0xc42079f94a6350d7e6235f29174924f928cc2ac818eb64fed8004e115fbcca67"
 V4_PM = "0x67366782805870060151383f4bbff9dab53e5cd6"
