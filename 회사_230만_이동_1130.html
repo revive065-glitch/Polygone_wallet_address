@@ -340,7 +340,7 @@ async function call(data){
     const r=await call('0x70a08231'+c.dataset.bal.slice(2).padStart(64,'0'));
     if(r){ c.textContent=Math.round(parseInt(r,16)/1e6).toLocaleString('ko-KR'); ok++; } else c.textContent='읽기 실패';
   }));
-  document.getElementById('upd').textContent=ok?`지금 잔액: ${new Date().toLocaleString('ko-KR')} 블록체인 기준`:'블록체인 연결 실패 — 잠시 후 새로고침해 주세요';
+  document.getElementById('upd').textContent=ok?`지금 잔액: ${new Date().toLocaleString('ko-KR',{timeZone:'Asia/Seoul'})} 블록체인 기준`:'블록체인 연결 실패 — 잠시 후 새로고침해 주세요';
 })();
 </script>
 <script>
@@ -375,11 +375,11 @@ async function call(data){
   const sum=hits.reduce((s,h)=>s+h.v,0),pct=Math.min(100,sum/OUT*100);
   document.getElementById('ret-amt').textContent=Math.round(sum).toLocaleString('ko-KR')+' 달러';
   document.getElementById('ret-bar').style.width=pct+'%';
-  const tm=new Date().toLocaleString('ko-KR',{month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit'});
+  const tm=new Date().toLocaleString('ko-KR',{timeZone:'Asia/Seoul',month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit'});
   document.getElementById('ret-note').innerHTML=(sum?`돌아온 비율 <b>${pct.toFixed(0)}%</b> · `:`<b style="color:var(--s2)">아직 돌아온 돈 없음</b> · `)+`${tm} 블록체인 기준`+(fail?` · 일부 지갑 읽기 실패(${fail})`:'');
   if(!sum)document.getElementById('ret-card').classList.replace('hi','warn');
-  document.getElementById('ret-list').innerHTML=hits.sort((a,b)=>b.ts-a.ts).map(h=>{const d=new Date(h.ts*1000);
-    return `<div style="padding:4px 0;border-top:1px solid var(--line)"><a href="https://polygonscan.com/tx/${h.tx}" target="_blank" rel="noopener" style="color:inherit;text-decoration:none">${d.getMonth()+1}/${d.getDate()} ${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')} · ${EX[h.f]?EX[h.f]+' 거래소':'<code>'+h.f.slice(0,6)+'…'+h.f.slice(-4)+'</code>'} → ${CO[h.t]} · <b>${Math.round(h.v).toLocaleString('ko-KR')}</b> 달러 ↗</a></div>`;}).join('');
+  document.getElementById('ret-list').innerHTML=hits.sort((a,b)=>b.ts-a.ts).map(h=>{const d=new Date((h.ts+9*3600)*1000);
+    return `<div style="padding:4px 0;border-top:1px solid var(--line)"><a href="https://polygonscan.com/tx/${h.tx}" target="_blank" rel="noopener" style="color:inherit;text-decoration:none">${d.getUTCMonth()+1}/${d.getUTCDate()} ${String(d.getUTCHours()).padStart(2,'0')}:${String(d.getUTCMinutes()).padStart(2,'0')} · ${EX[h.f]?EX[h.f]+' 거래소':'<code>'+h.f.slice(0,6)+'…'+h.f.slice(-4)+'</code>'} → ${CO[h.t]} · <b>${Math.round(h.v).toLocaleString('ko-KR')}</b> 달러 ↗</a></div>`;}).join('');
 })();
 </script>
 <script>

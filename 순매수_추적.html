@@ -149,7 +149,7 @@ function fmt(x,sign){
 const cls=x=>x>0?'up':x<0?'dn':'';
 function md(k){const p=k.split('-');return (+p[1])+'/'+(+p[2]);}
 const WD='일월화수목금토';
-function wd(k){return WD[new Date(k+'T00:00:00+09:00').getUTCDay()];}
+function wd(k){return WD[new Date(k+'T00:00:00Z').getUTCDay()];}
 
 function dayPx(k){return D.px_day?D.px_day[k]:null;}
 function chg(k){const ks=Object.keys(D.px_day||{}).sort(),i=ks.indexOf(k); if(i<1) return null; const a=D.px_day[ks[i-1]][1],b=D.px_day[k][1]; return (b/a-1)*100;}

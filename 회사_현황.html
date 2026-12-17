@@ -209,7 +209,7 @@ function line(id,labels,vals,c,fmt){
 
 /* ---------- 집계 자료 ---------- */
 let S=null,WK=[],DY=[],HI=[];
-const weekKey=d=>{const dt=new Date(d+'T12:00:00+09:00'),m=new Date(dt);m.setDate(dt.getDate()-((dt.getDay()+6)%7));return m.toISOString().slice(0,10);};
+const weekKey=d=>{const m=new Date(d+'T12:00:00Z');m.setUTCDate(m.getUTCDate()-((m.getUTCDay()+6)%7));return m.toISOString().slice(0,10);};
 const tt=m=>k=>m==='w'?md(k)+' 주 (월~일)':k;
 const usdTip=v=>'$'+nf(v)+(RATE&&v?` (${krw(v).replace('약 ','')})`:'');
 function drawU(m){const A=m==='w'?WK:DY.slice(-45);
@@ -295,7 +295,7 @@ async function loadBal(){
   await Promise.all(WAL.map(async w=>{const [u,s]=await Promise.all([bal(USDT,w[1],6),bal(SUT,w[1],18)]);
     const o=B[w[1]]||{};B[w[1]]={u:u??o.u,s:s??o.s};}));
   ST.liveBal=true;renderBal();
-  return new Date().toLocaleTimeString('ko-KR',{hour:'2-digit',minute:'2-digit'});
+  return new Date().toLocaleTimeString('ko-KR',{timeZone:'Asia/Seoul',hour:'2-digit',minute:'2-digit'});
 }
 $('wallets').addEventListener('click',async e=>{const b=e.target.closest('.cp');if(!b)return;
   try{await navigator.clipboard.writeText(b.dataset.a);b.textContent='복사됨';b.classList.add('ok');setTimeout(()=>{b.textContent='복사';b.classList.remove('ok');},1500);}catch(err){prompt('주소',b.dataset.a);}});
@@ -343,7 +343,7 @@ async function liveFlows(){
     }catch(e){}
     await new Promise(r=>setTimeout(r,260));
   }
-  if(ok){$('fl-live').textContent='방금 조회 '+new Date().toLocaleTimeString('ko-KR',{hour:'2-digit',minute:'2-digit'});drawFlows();}
+  if(ok){$('fl-live').textContent='방금 조회 '+new Date().toLocaleTimeString('ko-KR',{timeZone:'Asia/Seoul',hour:'2-digit',minute:'2-digit'});drawFlows();}
 }
 const short=a=>`<span class="unk">${a.slice(0,6)}…${a.slice(-4)}</span>`;
 function drawFlows(){
